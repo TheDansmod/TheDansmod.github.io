@@ -54,6 +54,11 @@
   if (url) v.href = url;
   else { v.removeAttribute("href"); v.classList.add("off"); v.textContent = "▶ Viva video: link coming soon"; }
 
+  // Maths (KaTeX, bundled locally)
+  if (window.renderMathInElement) {
+    renderMathInElement(document.getElementById("thesis-details"), { delimiters: [{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError:false });
+  }
+
   // Slide deck
   const caps = [
     "Title: the thesis in one sentence. Learn causal graphs from data, even when some causes are unobserved.",

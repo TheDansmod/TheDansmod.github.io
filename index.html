@@ -6,9 +6,12 @@
 <title>TheDansmod — Danish Shakeel Mohammad</title>
 <meta name="description" content="Portfolio of Danish Shakeel Mohammad: applied AI engineer. FRAG, a fashion recommendation RAG agent, and an MSc thesis on causal discovery.">
 <link rel="preload" href="assets/fonts/anton-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=3">
-<script src="js/config.js?v=3"></script>
-<script src="js/main.js?v=3" defer></script>
+<link rel="stylesheet" href="assets/katex/katex.css">
+<link rel="stylesheet" href="css/style.css?v=4">
+<script src="js/config.js?v=4"></script>
+<script src="assets/katex/katex.min.js" defer></script>
+<script src="assets/katex/auto-render.min.js" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </head>
 <body>
 
@@ -384,7 +387,60 @@
     </section>
 
     <section class="band">
-      <h3><i>03</i> Walk through the talk</h3>
+      <h3><i>03</i> What I proved</h3>
+      <p class="lead">Searching for a graph with a continuous optimiser only works if the search space is <em>exactly</em> the space of valid graphs: nothing invalid inside it, nothing valid left out, and nothing that needs an infinite journey to reach. Three results establish that for the Vec2ADMG maps. Proofs are in the <a class="inline" href="assets/docs/thesis_report.pdf" target="_blank" rel="noopener">dissertation</a> (Appendices A–C).</p>
+
+      <article class="thm def">
+        <div class="stmt">
+          <span class="tag">Definition · the Vec2ADMG maps</span>
+          <p>A vector $z\in\mathbb{R}^{d^2}$ is split into $p\in\mathbb{R}^{d}$ and two strictly lower-triangular matrices $E_{\to},E_{\leftrightarrow}$. With $H$ the Heaviside step, $\odot$ the element-wise product, $\operatorname{grad}(u)_{ij}=u_j-u_i$ and $D^{+}$ the transitive closure of $D$:</p>
+          $$\Phi^{BF}_d(z)[D]=H\!\left(E_{\to}+E_{\to}^{\top}\right)\odot H\!\left(\operatorname{grad}(p)\right)$$
+          $$\Phi^{BF}_d(z)[B]=H\!\left(E_{\leftrightarrow}+E_{\leftrightarrow}^{\top}\right)\odot(I-D)\odot\left(I-D^{\top}\right)$$
+          $$\Phi^{AN}_d(z)[D]=\Phi^{BF}_d(z)[D],\qquad \Phi^{AN}_d(z)[B]=H\!\left(E_{\leftrightarrow}+E_{\leftrightarrow}^{\top}\right)\odot\left(I-D^{+}\right)\odot\left(I-(D^{+})^{\top}\right)$$
+        </div>
+        <div class="why"><b>In plain words</b>
+          <p>$p$ gives every node a position in a causal order, so the directed edges $D$ can never form a cycle. $E_{\to}$ decides which edges exist, and $E_{\leftrightarrow}$ decides where hidden confounders ($\leftrightarrow$) sit. The $(I-D)$ and $(I-D^{+})$ filters strip out any confounder edge that would create a “bow” or break ancestrality.</p>
+          <p>$\Phi^{BF}$ costs $\mathcal{O}(d^2)$ and $\Phi^{AN}$ costs $\mathcal{O}(d^{2.8})$, and both are single-step maps with no constraint to enforce.</p></div>
+      </article>
+
+      <article class="thm">
+        <div class="stmt">
+          <span class="tag">Theorem 1 · Surjectivity</span>
+          <p>For all $d\in\mathbb{N}^{+}$, let $\Phi_d:\mathbb{R}^{d^2}\to\{0,1\}^{d\times d}\times\{0,1\}^{d\times d}$ be either mapping, and let $\mathbb{S}_d$ be the set of all $d$-node ADMGs of the corresponding class. Then</p>
+          $$\forall\,\mathcal{G}\in\mathbb{S}_d\;\;\exists\,z\in\mathbb{R}^{d^2}\;\text{ such that }\;\Phi_d(z)=\mathcal{G}.$$
+        </div>
+        <div class="why"><b>Why it matters</b>
+          <p>Every bow-free (or ancestral) graph can be produced by some point of $\mathbb{R}^{d^2}$, and, as the proof also shows, every point decodes to a <em>valid</em> graph. So a search over plain Euclidean space is a search over exactly the right set of graphs, with no acyclicity penalty and no constraint handling.</p>
+          <p>That is what lets <em>any</em> continuous black-box optimiser (PPO and CMA-ES here) be used on a combinatorial, NP-hard problem. It extends the analogous result for DAGs to graphs with hidden confounders.</p></div>
+      </article>
+
+      <article class="thm">
+        <div class="stmt">
+          <span class="tag">Lemma 1 · Scale invariance</span>
+          <p>For all $d\in\mathbb{N}^{+}$,</p>
+          $$\forall\,z\in\mathbb{R}^{d^2},\;\lambda>0:\qquad \Phi_d(\lambda z)=\Phi_d(z).$$
+        </div>
+        <div class="why"><b>Why it matters</b>
+          <p>A graph only changes when a coordinate crosses a decision boundary ($z_i=0$ or $z_i=z_j$), never when the vector is stretched. An optimiser can therefore push candidates <em>away</em> from those boundaries, making each graph more stable, without altering the graph.</p>
+          <p>This is exactly what the margin-maximising term $\gamma\,\Gamma(z)$ in the CMA-ES objective exploits, while staying bounded so that it never reorders the BIC scores.</p></div>
+      </article>
+
+      <article class="thm">
+        <div class="stmt">
+          <span class="tag">Lemma 2 · Every graph is near the origin</span>
+          <p>For all $d\in\mathbb{N}^{+}$, if $\mathcal{U}\subset\mathbb{R}^{d^2}$ is an open set containing the origin, then</p>
+          $$\Phi_d(\mathcal{U})=\mathbb{S}_d.$$
+        </div>
+        <div class="why"><b>Why it matters</b>
+          <p>The whole class of graphs can be generated from an arbitrarily small neighbourhood of the origin, so no graph ever requires the optimiser to travel off to infinity to be found.</p>
+          <p>That justifies a bounded search region. The PPO search, for instance, is restricted to an axis-aligned hypercube of side 2 centred at the origin, with no loss of reachable graphs.</p></div>
+      </article>
+
+      <p class="note">Together: Theorem 1 says the search space is right, Lemma 1 lets the optimiser make graphs robust, and Lemma 2 lets the search stay small.</p>
+    </section>
+
+    <section class="band">
+      <h3><i>04</i> Walk through the talk</h3>
       <div class="deck" id="deck">
         <div class="deck-view"><img id="deck-img" src="assets/slides/s-01.jpg" alt="Slide 1"></div>
         <div class="deck-side">
@@ -399,7 +455,7 @@
     </section>
 
     <section class="band">
-      <h3><i>04</i> The result</h3>
+      <h3><i>05</i> The result</h3>
       <div class="cols">
         <div>
           <p><b>CMA-ES won.</b> It matched or beat DCD on the synthetic benchmarks and was faster. PPO worked but was slow and sample-hungry. Sped up my RICF implementation 2.7–54× over the reference library with Numba.</p>
@@ -418,7 +474,7 @@
     </section>
 
     <section class="band">
-      <h3><i>05</i> See it work: a drilling-rig demo</h3>
+      <h3><i>06</i> See it work: a drilling-rig demo</h3>
       <p class="lead">Click any figure to open it full size. A simulated oil rig with seven logged sensors and two hidden causes (rock hardness, bit wear). The true graph is known, so we can check the answer. The code lives in <code>interview_demo/</code> in the repo.</p>
       <div class="demo big">
         <figure>

@@ -326,3 +326,16 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;padding:.1em .4em;
 .said{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.4;color:#f4ead7}
 .said.mono{font-family:ui-monospace,Menlo,monospace;font-style:normal;font-size:.82rem;line-height:1.7;color:rgba(255,255,255,.9);overflow-wrap:anywhere}
 .vis.thought .picks{margin-top:1.2rem}
+
+/* theorems */
+.thm{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,3rem);align-items:start;padding:2rem 0;border-top:1px solid var(--line)}
+.thm:first-of-type{margin-top:1.8rem}
+.thm .stmt{min-width:0;border:1px solid rgba(255,255,255,.45);border-radius:12px;padding:1.3rem 1.5rem;background:rgba(255,255,255,.05)}
+.thm .stmt .tag{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+.thm .stmt p{font-family:var(--serif);font-size:1.2rem!important;line-height:1.45!important;color:#f4ead7!important}
+.thm .why b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.3rem;letter-spacing:.02em;color:var(--accent);margin-bottom:.5rem}
+.thm .why p+p{margin-top:.7rem}
+.thm .katex{color:#fff;font-size:1.08em}
+.thm .katex-display{margin:.9rem 0;overflow-x:auto;overflow-y:hidden;padding:.3rem 0}
+.why .katex{font-size:1em}
+@media (max-width:860px){.thm{grid-template-columns:minmax(0,1fr)}.thm .stmt{padding:1rem}}
