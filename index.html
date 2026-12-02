@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheDansmod — Danish Shakeel Mohammad</title>
+<meta name="description" content="Portfolio of Danish Shakeel Mohammad: applied AI engineer. FRAG, a fashion recommendation RAG agent, and an MSc thesis on causal discovery.">
+<link rel="preload" href="assets/fonts/anton-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<div class="world" id="world">
+<div class="track" id="track">
+
+<!-- ============================================================ HOME (0,0) -->
+<section class="panel home" id="home" data-x="0" data-y="0" data-right="details" data-down="frag" aria-label="Home">
+  <img class="home-img" src="assets/img/hero.jpg" alt="Danish smiling, sitting on a fort wall above misty hills">
+  <div class="home-text">
+    <h1 class="display">TheDansmod</h1>
+    <p class="subtitle">Danish Shakeel Mohammad</p>
+  </div>
+  <button class="arrow right" data-go="details"><span class="lbl">Details</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button class="arrow down" data-go="frag"><span class="lbl">Projects</span><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+</section>
+
+<!-- ============================================================ DETAILS (1,0) -->
+<section class="panel details" id="details" data-x="1" data-y="0" data-left="home" aria-label="About, experience and education">
+  <button class="arrow left" data-go="home"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Back</span></button>
+
+  <header class="d-head">
+    <h2 class="display">Danish Shakeel Mohammad</h2>
+    <p class="summary">Applied AI engineer. MSc in AI (Merit, Queen Mary), two years shipping ML-driven product at Cisco, now building agentic RAG systems on AWS.</p>
+  </header>
+
+  <div class="d-scroll" id="d-scroll">
+    <div class="timeline">
+
+      <article class="entry">
+        <div class="gutter"><span class="dot edu"></span><span class="when">2024<br>–<br>2026</span></div>
+        <div class="body">
+          <div class="org">
+            <span class="logo mono" style="--c:#6b2a7a">QM</span>
+            <div><h3>Queen Mary University of London</h3><p class="role">MSc Artificial Intelligence <em>(Merit)</em></p></div>
+          </div>
+          <p class="meta">Education &middot; Oct 2024 – Mar 2026 &middot; London</p>
+          <p>Taught MSc with an independent research dissertation. Modules: Applied Statistics, Artificial Intelligence, Computational Creativity.</p>
+          <p><a class="inline" href="#thesis" data-go="thesis">See the dissertation project →</a></p>
+        </div>
+        <div class="side docs">
+          <a class="doc" href="assets/docs/QueenMaryUniversityDegree.pdf" target="_blank" rel="noopener"><img src="assets/img/thumb_QueenMaryUniversityDegree.jpg" alt="QMUL degree certificate"><span>Degree</span></a>
+          <a class="doc" href="assets/docs/QueenMaryUniversityTranscripts.pdf" target="_blank" rel="noopener"><img src="assets/img/thumb_QueenMaryUniversityTranscripts.jpg" alt="QMUL transcript"><span>Transcript</span></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="gutter"><span class="dot work"></span><span class="when">2022<br>–<br>2024</span></div>
+        <div class="body">
+          <div class="org">
+            <span class="logo"><img src="assets/logos/cisco.svg" alt="Cisco"></span>
+            <div><h3>Cisco Systems</h3><p class="role">Software Engineer, Identity Services Engine</p></div>
+          </div>
+          <p class="meta">Work &middot; Aug 2022 – Sep 2024 &middot; India</p>
+          <p class="blurb">ISE is Cisco's enterprise network access control and policy platform.</p>
+          <ul>
+            <li>Integrated automated profiling-rule proposals from Cisco's managed ML engine into production policy-enforcement workflows for Cisco AI Endpoint Analytics (ISE 3.3), bringing ML output into a shipped enterprise product.</li>
+            <li>Designed and maintained Java REST CRUD APIs and the database layer for endpoint-identity records produced by a cloud-hosted ML clustering service that classifies network devices.</li>
+            <li>Root-caused 80+ critical production defects across ISE 3.3–3.5, including database-consistency anomalies and concurrent-session race conditions in a large asynchronous distributed system.</li>
+            <li>Worked with TAC escalation, QA and product teams across geographies to triage customer-reported issues and validate fixes before release.</li>
+          </ul>
+        </div>
+        <div class="side stat"><strong>80+</strong><span>critical production defects root-caused</span></div>
+      </article>
+
+      <article class="entry">
+        <div class="gutter"><span class="dot edu"></span><span class="when">2018<br>–<br>2022</span></div>
+        <div class="body">
+          <div class="org">
+            <span class="logo"><img src="assets/logos/bits.svg" alt="BITS Pilani"></span>
+            <div><h3>BITS Pilani</h3><p class="role">BE Computer Science <em>(First Division)</em></p></div>
+          </div>
+          <p class="meta">Education &middot; Aug 2018 – Aug 2022 &middot; India</p>
+          <p>Thesis on deep reinforcement learning for adaptive bitrate video streaming. Teaching Assistant for Reinforcement Learning.</p>
+        </div>
+        <div class="side docs">
+          <a class="doc" href="assets/docs/bits_Degree_Certificate-Danish-Shakeel-Mohammad.pdf" target="_blank" rel="noopener"><img src="assets/img/thumb_bits_Degree_Certificate-Danish-Shakeel-Mohammad.jpg" alt="BITS degree certificate"><span>Degree</span></a>
+          <a class="doc" href="assets/docs/bits_Trascript_Full_Danish_Shakeel_Mohammad.pdf" target="_blank" rel="noopener"><img src="assets/img/thumb_bits_Trascript_Full_Danish_Shakeel_Mohammad.jpg" alt="BITS transcript"><span>Transcript</span></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="gutter"><span class="dot work"></span><span class="when">2021</span></div>
+        <div class="body">
+          <div class="org">
+            <span class="logo mono" style="--c:#0b5c8a">E</span>
+            <div><h3>Epsilon Data Management</h3><p class="role">Analyst Intern</p></div>
+          </div>
+          <p class="meta">Work &middot; Jun 2021 – Aug 2021</p>
+          <ul>
+            <li>Rebuilt a proprietary SAS customer-segmentation pipeline in Python, validating output parity at every transformation stage; cut processing time by 43% and gave analysts auditable, reproducible logic in place of opaque SAS macros and manual Excel edits.</li>
+          </ul>
+        </div>
+        <div class="side stat"><strong>−43%</strong><span>processing time vs. the SAS pipeline</span></div>
+      </article>
+
+    </div>
+  </div>
+
+  <footer class="d-bar">
+    <div class="cell"><h4>Email</h4><a href="mailto:mohammadsdanish@gmail.com">mohammadsdanish@gmail.com</a></div>
+    <div class="cell"><h4>Phone</h4><a href="tel:+447823781284">UK &nbsp;+44 78237 81284</a><a href="tel:+919552011998">India &nbsp;+91 95520 11998</a></div>
+    <div class="cell"><h4>Status</h4><span>Indian citizen</span><span>UK Graduate visa until 26 April 2028</span></div>
+    <div class="cell links">
+      <a class="icon" href="https://www.linkedin.com/in/danish-mohammad/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <a class="icon" href="https://github.com/TheDansmod" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </div>
+  </footer>
+</section>
+
+<!-- ============================================================ FRAG (0,1) -->
+<section class="panel card frag" id="frag" data-x="0" data-y="1" data-right="frag-details" data-down="thesis" data-up="home" aria-label="FRAG project">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="card-text">
+    <h2 class="display">FRAG</h2>
+    <p class="subtitle">Fashion Recommendation RAG Agent</p>
+    <p class="blurb">Show it a photo, tell it what you need, and get real products from a 260,000-item catalogue that fit. It plans, searches, critiques its own picks, then explains them.</p>
+    <a class="pill" href="https://d3in8j66ilpss8.cloudfront.net/" target="_blank" rel="noopener">Try the live demo ↗</a>
+  </div>
+  <button class="arrow right" data-go="frag-details"><span class="lbl">Details</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button class="arrow down" data-go="thesis"><span class="lbl">More Projects</span><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+</section>
+
+<!-- ============================================================ FRAG DETAILS (1,1) -->
+<section class="panel pdetail frag-d" id="frag-details" data-x="1" data-y="1" data-left="frag" aria-label="FRAG details">
+  <button class="arrow left" data-go="frag"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Back</span></button>
+  <div class="p-scroll">
+
+    <header class="p-head">
+      <h2 class="display">FRAG</h2>
+      <div>
+        <p class="subtitle">Fashion Recommendation RAG Agent</p>
+        <p class="meta">Dec 2025 – Nov 2026 &middot; all code written by me</p>
+        <div class="btns">
+          <a class="pill solid" href="https://d3in8j66ilpss8.cloudfront.net/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="pill" href="https://github.com/TheDansmod/fashion_mas" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        </div>
+        <p class="note">The demo runs on one small server that sleeps when idle to keep the bill near $2 a month. If you land on an “asleep” page, press <b>Wake</b> and give it a minute. Sign-up is open (an emailed code), and daily message caps apply.</p>
+      </div>
+    </header>
+
+    <section class="band">
+      <h3>What it does</h3>
+      <div class="cols">
+        <p>A multimodal, self-correcting agentic RAG system built on LangGraph. It reads your text and uploaded images, decides what to search for, retrieves matching products from a 260k-item catalogue, and checks its own picks against your request.</p>
+        <p>Follow-ups work (“the second one, but in black”) because conversation state is checkpointed per thread. Product IDs the model picks are verified against the IDs the search actually returned, so it can’t invent items.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <h3>How the agent thinks</h3>
+      <div class="flow" aria-label="Agent graph">
+        <div class="n">intake<small>rewrite follow-ups as standalone requests</small></div>
+        <div class="n">quantifier<small>how many items, which types</small></div>
+        <div class="n opt">intent → vision<small>only if images attached</small></div>
+        <div class="n">modifier<small>one catalogue-style description per item</small></div>
+        <div class="n tool">recommender<small>tool-using agent: categories → semantic search → pick</small></div>
+        <div class="n gate">critique<small>do the picks satisfy the request? if not, back to modifier (max 3×)</small></div>
+        <div class="n">explanation<small>why each item fits</small></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <h3>By the numbers</h3>
+      <div class="stats">
+        <div><strong>260,490</strong><span>catalogue items indexed in Qdrant</span></div>
+        <div><strong>60 / 60</strong><span>evaluation queries completed</span></div>
+        <div><strong>8.41</strong><span>LLM-judge score out of 10 (95% CI 7.95–8.81)</span></div>
+        <div><strong>~$2</strong><span>per month to host on AWS</span></div>
+        <div><strong>190</strong><span>offline tests, 94% coverage</span></div>
+      </div>
+      <p class="note">Evaluation: agent Amazon Nova Lite, judge Claude Haiku 4.5 (a different model on purpose, because self-judging inflates scores). Failed queries are counted, not dropped, so a score always comes with its completion rate. The deployed demo uses a smaller 10k-item collection.</p>
+    </section>
+
+    <section class="band">
+      <h3>Highlights</h3>
+      <ul class="hl">
+        <li><b>Two embedding backends.</b> Local Marqo-FashionSigLIP over 260k items, or Amazon Nova Multimodal Embeddings over a 10k collection. One setting switches them, and a startup check rejects a mismatched collection.</li>
+        <li><b>Swappable LLMs.</b> Claude Haiku 4.5 or Nova Lite on AWS Bedrock, or a local vision model on Ollama for free development.</li>
+        <li><b>MCP tool server.</b> Catalogue tools run in-process or behind a FastMCP server over streamable HTTP, with identical output either way.</li>
+        <li><b>Data pipeline.</b> 14 GB HDF5 converted to sharded images and Parquet; parallel, idempotent and resumable.</li>
+        <li><b>Spend guards.</b> Per-user and global daily caps, a monthly budget with alerts, and budget actions that stop the instance if the bill reaches the limit.</li>
+        <li><b>Infrastructure as code.</b> Eleven CloudFormation stacks changed only through reviewed change sets; merges to main deploy through GitHub OIDC with no stored AWS keys.</li>
+      </ul>
+    </section>
+
+    <section class="band">
+      <h3>Built with</h3>
+      <div class="chips">
+        <span>Python 3.13</span><span>LangGraph</span><span>Pydantic</span><span>FastMCP</span><span>Qdrant</span><span>Marqo-FashionSigLIP</span><span>AWS Bedrock</span><span>CloudFront</span><span>EC2 Graviton</span><span>DynamoDB</span><span>S3</span><span>Cognito</span><span>CloudFormation</span><span>Chainlit</span><span>Ollama</span><span>pytest</span><span>Ruff</span><span>GitHub Actions</span>
+      </div>
+    </section>
+
+    <div class="p-foot"><a class="pill" data-go="frag" href="#frag">← Back to FRAG</a></div>
+  </div>
+</section>
+
+<!-- ============================================================ THESIS (0,2) -->
+<section class="panel card thesis" id="thesis" data-x="0" data-y="2" data-right="thesis-details" data-up="home" aria-label="Thesis project">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="card-text">
+    <h2 class="display">Causal Discovery</h2>
+    <p class="subtitle">Queen Mary University of London, Master's Thesis</p>
+    <p class="blurb">How do you find what causes what in data when some of the causes are hidden? A new way to search for causal graphs, scored and compared against published methods.</p>
+  </div>
+  <button class="arrow right" data-go="thesis-details"><span class="lbl">Details</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button class="arrow up" data-go="home"><span class="lbl">Back to Top</span><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</section>
+
+<!-- ============================================================ THESIS DETAILS (1,2) -->
+<section class="panel pdetail thesis-d" id="thesis-details" data-x="1" data-y="2" data-left="thesis" aria-label="Thesis details">
+  <button class="arrow left" data-go="thesis"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Back</span></button>
+  <div class="p-scroll">
+
+    <header class="p-head">
+      <h2 class="display">Causal<br>Discovery</h2>
+      <div>
+        <p class="subtitle">Causal Discovery in the presence of Latent Confounders: a Stochastic Optimization Approach</p>
+        <p class="meta">MSc Artificial Intelligence, QMUL &middot; May – Dec 2025 &middot; Advisor: Dr. Anthony Constantinou</p>
+        <div class="btns">
+          <a class="pill solid" id="video-link" href="#" target="_blank" rel="noopener">▶ Watch the viva</a>
+          <a class="pill" href="assets/docs/thesis_presentation.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+          <a class="pill" href="assets/docs/thesis_report.pdf" target="_blank" rel="noopener">Dissertation (PDF)</a>
+          <a class="pill" href="https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="band">
+      <h3><i>01</i> The problem, in plain words</h3>
+      <div class="cols">
+        <p>Causal discovery means working out cause and effect from data alone. The hard part: the data you have rarely contains every cause. If a hidden factor pushes on two things you <em>can</em> see, they look related even though neither causes the other.</p>
+        <p>Graphs that allow such hidden causes (drawn with a double-headed arrow ↔) are called ADMGs. Searching for the right one is a discrete, NP-hard problem, because the number of candidate graphs explodes with the number of variables.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <h3><i>02</i> The idea</h3>
+      <ol class="steps">
+        <li><b>Make the search continuous.</b> I designed two maps, <em>Vec2ADMG</em>, that turn any point in ℝ<sup>d²</sup> into a valid graph (bow-free or ancestral). No acyclicity penalty is needed, and I proved the maps are surjective and scale-invariant.</li>
+        <li><b>Score each graph.</b> Fit a linear Gaussian model to the data by maximum likelihood (RICF), then compute its BIC.</li>
+        <li><b>Let an optimiser search.</b> A black-box optimiser proposes points, sees their BIC, and improves. I compared PPO (reinforcement learning) with CMA-ES (evolutionary).</li>
+        <li><b>Compare honestly.</b> Against the published DCD and GFCI methods, on synthetic graphs and on real protein-signalling data (Sachs).</li>
+      </ol>
+    </section>
+
+    <section class="band">
+      <h3><i>03</i> Walk through the talk</h3>
+      <div class="deck" id="deck">
+        <div class="deck-view"><img id="deck-img" src="assets/slides/s-01.jpg" alt="Slide 1"></div>
+        <div class="deck-side">
+          <p class="deck-cap" id="deck-cap"></p>
+          <div class="deck-ctl">
+            <button id="deck-prev" aria-label="Previous slide">←</button>
+            <span id="deck-n">1 / 12</span>
+            <button id="deck-next" aria-label="Next slide">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <h3><i>04</i> The result</h3>
+      <div class="cols">
+        <div>
+          <p><b>CMA-ES won.</b> It matched or beat DCD on the synthetic benchmarks and was faster. PPO worked but was slow and sample-hungry. Sped up my RICF implementation 2.7–54× over the reference library with Numba.</p>
+          <p class="note">On the real Sachs data (853 samples), the small sample size limits every method, and the report also notes where the BIC score is not consistent (bow-free graphs).</p>
+        </div>
+        <table class="tbl">
+          <caption>Sachs protein-signalling data</caption>
+          <thead><tr><th></th><th>SHD ↓</th><th>PAG F1 ↑</th><th>Runtime</th></tr></thead>
+          <tbody>
+            <tr class="best"><td>CMA-ES</td><td>22</td><td>0.58</td><td>106 s</td></tr>
+            <tr><td>Relcadilac (PPO)</td><td>23</td><td>0.48</td><td>1029 s</td></tr>
+            <tr><td>DCD</td><td>53</td><td>0.47</td><td>250 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band">
+      <h3><i>05</i> See it work: a drilling-rig demo</h3>
+      <p class="lead">A simulated oil rig with seven logged sensors and two hidden causes (rock hardness, bit wear). The true graph is known, so we can check the answer. The code lives in <code>interview_demo/</code> in the repo.</p>
+      <div class="demo">
+        <figure>
+          <img src="assets/demo/1_ground_truth.png" alt="Ground truth drilling graph" loading="lazy">
+          <figcaption><b>1. The truth.</b> Soft rock makes the bit bite deeper, raising torque <em>and</em> rate of penetration (ROP). A worn bit raises torque <em>and</em> vibration. The algorithm sees only the seven sensors and must recover the graph on the right, where red ↔ means a shared hidden cause.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/demo/2_naive_regression.png" alt="Naive regression results" loading="lazy">
+          <figcaption><b>2. The obvious analysis fails.</b> Regress ROP on everything upstream and weight-on-bit comes out <em>negative</em> (truth: positive), while torque and vibration look like strong drivers (truth: zero). Torque is a collider, and adjusting for it opens a false path.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/demo/3_cmaes_bic_convergence.png" alt="CMA-ES BIC convergence" loading="lazy">
+          <figcaption><b>3. Watch the search.</b> CMA-ES explores ℝ<sup>d²</sup>, Vec2ADMG turns each point into a valid graph, and RICF + BIC scores it. The best score falls toward the dashed line, the BIC of the true graph.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/demo/4_recovered_vs_truth.png" alt="Recovered graphs compared with truth" loading="lazy">
+          <figcaption><b>4. Recovered vs. truth.</b> Left: a method that assumes no hidden causes gets the direction of torque wrong. Middle: the thesis method recovers the exact equivalence class with identical BIC; its remaining difference is edges observational data cannot separate. Right: add one line of domain knowledge (which sensors the crew sets) and the structural error drops to zero.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/demo/5_effect_estimates.png" alt="What-if effect estimates" loading="lazy">
+          <figcaption><b>5. Why it matters.</b> “Will a vibration damper reduce torque?” “Will a torque limiter slow ROP?” Naive regression gets 4 of 5 what-if questions wrong, the no-hidden-cause baseline gets 2 wrong, and the ADMG gets all 5 right.</figcaption>
+        </figure>
+      </div>
+      <p class="note"><b>Limits, said plainly.</b> Linear-Gaussian and i.i.d. data only (real rig logs are time series with regime changes); some edges are identifiable only up to an equivalence class; “bow” structures are not identifiable. In this demo the search recovers the true graph for 6 of 9 random seeds at the default budget, and the other 3 get stuck in a local optimum, which is why the thesis uses restarts and larger budgets.</p>
+    </section>
+
+    <div class="p-foot"><a class="pill" data-go="thesis" href="#thesis">← Back to the thesis</a></div>
+  </div>
+</section>
+
+</div><!-- /track -->
+</div><!-- /world -->
+
+<noscript><p style="position:fixed;inset:auto 0 0 0;padding:12px;background:#000;color:#fff;text-align:center">This site needs JavaScript for its page transitions.</p></noscript>
+</body>
+</html>
