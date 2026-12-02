@@ -12,6 +12,24 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-edge" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c-8 9-8 23 0 32M24 8c8 9 8 23 0 32"/></symbol>
+<symbol id="i-fn" viewBox="0 0 48 48"><path d="M10 12h28M10 24h28M10 36h28"/><circle cx="18" cy="12" r="3"/><circle cx="30" cy="24" r="3"/><circle cx="22" cy="36" r="3"/></symbol>
+<symbol id="i-lambda" viewBox="0 0 48 48"><path d="M12 10h8l16 28M30 10l-18 28"/></symbol>
+<symbol id="i-ec2" viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></symbol>
+<symbol id="i-vec" viewBox="0 0 48 48"><circle cx="12" cy="14" r="3"/><circle cx="34" cy="10" r="3"/><circle cx="26" cy="26" r="3"/><circle cx="10" cy="36" r="3"/><circle cx="38" cy="36" r="3"/><path d="M14 16l10 9M32 12l-5 11M13 34l11-7M36 34l-9-7"/></symbol>
+<symbol id="i-ai" viewBox="0 0 48 48"><path d="M24 6l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM38 6v8M34 10h8"/></symbol>
+<symbol id="i-s3" viewBox="0 0 48 48"><ellipse cx="24" cy="12" rx="14" ry="5"/><path d="M10 12l3 24c0 3 5 5 11 5s11-2 11-5l3-24"/><path d="M12 22c3 2 7 3 12 3s9-1 12-3"/></symbol>
+<symbol id="i-db" viewBox="0 0 48 48"><ellipse cx="24" cy="11" rx="14" ry="5"/><path d="M10 11v26c0 3 6 5 14 5s14-2 14-5V11M10 24c0 3 6 5 14 5s14-2 14-5"/></symbol>
+<symbol id="i-user" viewBox="0 0 48 48"><circle cx="20" cy="16" r="7"/><path d="M6 40c0-8 6-13 14-13M32 30h10M37 25v10"/><circle cx="32" cy="30" r="0.1"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 48 48"><path d="M8 14h32M8 24h32M8 34h32"/><circle cx="16" cy="14" r="4"/><circle cx="32" cy="24" r="4"/><circle cx="20" cy="34" r="4"/></symbol>
+<symbol id="i-box" viewBox="0 0 48 48"><path d="M24 6l16 8v20l-16 8-16-8V14zM8 14l16 8 16-8M24 22v20"/></symbol>
+<symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 6l14 5v11c0 9-6 16-14 20-8-4-14-11-14-20V11z"/><path d="M18 24l5 5 8-9"/></symbol>
+<symbol id="i-net" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="4" stroke-dasharray="4 3"/><rect x="14" y="14" width="20" height="20" rx="2"/><path d="M24 14v20M14 24h20"/></symbol>
+<symbol id="i-bell" viewBox="0 0 48 48"><path d="M12 34V22c0-7 5-12 12-12s12 5 12 12v12l4 4H8zM20 42h8"/></symbol>
+<symbol id="i-layers" viewBox="0 0 48 48"><path d="M24 8l18 9-18 9-18-9zM6 25l18 9 18-9M6 33l18 9 18-9"/></symbol>
+<symbol id="i-ci" viewBox="0 0 48 48"><path d="M36 20a13 13 0 00-24-4M12 28a13 13 0 0024 4"/><path d="M12 8v8h8M36 40v-8h-8"/></symbol>
+</defs></svg>
 <div class="world" id="world">
 <div class="track" id="track">
 
@@ -46,8 +64,11 @@
             <div><h3>Queen Mary University of London</h3><p class="role">MSc Artificial Intelligence <em>(Merit)</em></p></div>
           </div>
           <p class="meta">Education &middot; Oct 2024 – Mar 2026 &middot; London</p>
-          <p>Taught MSc with an independent research dissertation. Modules: Applied Statistics, Artificial Intelligence, Computational Creativity.</p>
-          <p><a class="inline" href="#thesis" data-go="thesis">See the dissertation project →</a></p>
+          <ul>
+            <li>Taught MSc with an independent research dissertation.</li>
+            <li>Modules: Applied Statistics, Artificial Intelligence, Computational Creativity.</li>
+          </ul>
+          <p><button class="abtn" data-go="thesis"><span class="lbl">Dissertation Project</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></p>
         </div>
         <div class="side docs">
           <a class="doc" href="assets/docs/QueenMaryUniversityDegree.pdf" target="_blank" rel="noopener"><img src="assets/img/thumb_QueenMaryUniversityDegree.jpg" alt="QMUL degree certificate"><span>Degree</span></a>
@@ -60,18 +81,20 @@
         <div class="body">
           <div class="org">
             <span class="logo"><img src="assets/logos/cisco.svg" alt="Cisco"></span>
-            <div><h3>Cisco Systems</h3><p class="role">Software Engineer, Identity Services Engine</p></div>
+            <div><h3>Cisco Systems</h3><p class="role">Software Engineer (Java), Identity Services Engine</p></div>
           </div>
-          <p class="meta">Work &middot; Aug 2022 – Sep 2024 &middot; India</p>
+          <p class="meta">Work &middot; Aug 2022 – Sep 2024 &middot; India &middot; Java</p>
           <p class="blurb">ISE is Cisco's enterprise network access control and policy platform.</p>
           <ul>
+            <li>Wrote production code in Java throughout: new features, REST APIs, the database layer and defect fixes for a large asynchronous distributed system.</li>
             <li>Integrated automated profiling-rule proposals from Cisco's managed ML engine into production policy-enforcement workflows for Cisco AI Endpoint Analytics (ISE 3.3), bringing ML output into a shipped enterprise product.</li>
             <li>Designed and maintained Java REST CRUD APIs and the database layer for endpoint-identity records produced by a cloud-hosted ML clustering service that classifies network devices.</li>
             <li>Root-caused 80+ critical production defects across ISE 3.3–3.5, including database-consistency anomalies and concurrent-session race conditions in a large asynchronous distributed system.</li>
             <li>Worked with TAC escalation, QA and product teams across geographies to triage customer-reported issues and validate fixes before release.</li>
           </ul>
         </div>
-        <div class="side stat"><strong>80+</strong><span>critical production defects root-caused</span></div>
+        <div class="side stat"><strong>80+</strong><span>critical production defects root-caused</span>
+          <div class="docs one"><a class="doc" href="assets/docs/cisco_experience_letter.pdf" target="_blank" rel="noopener"><img src="assets/img/thumb_cisco_experience_letter.jpg" alt="Cisco experience letter"><span>Experience letter</span></a></div></div>
       </article>
 
       <article class="entry">
@@ -140,39 +163,153 @@
     <header class="p-head">
       <h2 class="display">FRAG</h2>
       <div>
+        <p class="hook">How do you find the exact items you are looking for in a catalogue of 260,000 products?</p>
         <p class="subtitle">Fashion Recommendation RAG Agent</p>
-        <p class="meta">Dec 2025 – Nov 2026 &middot; all code written by me</p>
         <div class="btns">
           <a class="pill solid" href="https://d3in8j66ilpss8.cloudfront.net/" target="_blank" rel="noopener">Live demo ↗</a>
-          <a class="pill" href="https://github.com/TheDansmod/fashion_mas" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a class="pill" href="https://github.com/TheDansmod/fashion_mas" target="_blank" rel="noopener">Code ↗</a>
         </div>
-        <p class="note">The demo runs on one small server that sleeps when idle to keep the bill near $2 a month. If you land on an “asleep” page, press <b>Wake</b> and give it a minute. Sign-up is open (an emailed code), and daily message caps apply.</p>
+        <p class="note">The demo runs on one small server that sleeps when idle to keep the bill near $2 a month. If you land on an “asleep” page, press <b>Wake it up</b> and allow two to three minutes. Sign-up is open (an emailed code), and daily message caps apply.</p>
       </div>
     </header>
 
     <section class="band">
-      <h3>What it does</h3>
+      <h3><i>01</i> The problem</h3>
       <div class="cols">
-        <p>A multimodal, self-correcting agentic RAG system built on LangGraph. It reads your text and uploaded images, decides what to search for, retrieves matching products from a 260k-item catalogue, and checks its own picks against your request.</p>
-        <p>Follow-ups work (“the second one, but in black”) because conversation state is checkpointed per thread. Product IDs the model picks are verified against the IDs the search actually returned, so it can’t invent items.</p>
+        <p>Keyword search breaks down for fashion. “Something like this shirt, but in a muted autumn colour” or “a bag and shoes that go with this gown” can’t be typed into a search box, and a single photo says more than any filter.</p>
+        <p>FRAG takes a photo, a sentence, or both, and returns real products that fit. It plans what to look for, searches the catalogue by meaning, checks its own picks against your request, and explains why each item works. Follow-ups carry on the conversation (“the second one, but in black”).</p>
       </div>
     </section>
 
     <section class="band">
-      <h3>How the agent thinks</h3>
+      <h3><i>02</i> See it in action</h3>
+      <video class="vid" controls preload="metadata" poster="assets/video/frag_demo_poster.jpg" playsinline>
+        <source src="assets/video/frag_demo.mp4" type="video/mp4">
+        Your browser can’t play this video. <a href="assets/video/frag_demo.mp4">Download it</a>.
+      </video>
+      <p class="note">A short screen recording of the app.</p>
+    </section>
+
+    <section class="band">
+      <h3><i>03</i> How the agent thinks</h3>
+      <p class="lead">One graph run per user message: eight specialised nodes, with conditional routing. Below, follow one real query from the evaluation run, from the first message to the judge’s verdict.</p>
       <div class="flow" aria-label="Agent graph">
         <div class="n">intake<small>rewrite follow-ups as standalone requests</small></div>
         <div class="n">quantifier<small>how many items, which types</small></div>
-        <div class="n opt">intent → vision<small>only if images attached</small></div>
+        <div class="n opt">intent → vision<small>only if images are attached</small></div>
         <div class="n">modifier<small>one catalogue-style description per item</small></div>
         <div class="n tool">recommender<small>tool-using agent: categories → semantic search → pick</small></div>
-        <div class="n gate">critique<small>do the picks satisfy the request? if not, back to modifier (max 3×)</small></div>
+        <div class="n gate">critique<small>do the picks satisfy the request? if not, back to modifier (at most 3 times)</small></div>
         <div class="n">explanation<small>why each item fits</small></div>
       </div>
+
+      <div class="walk">
+
+        <div class="step">
+          <div class="vis ask">
+            <img src="assets/frag/01_01_input_1.jpg" alt="Uploaded navy shirt" width="272" height="480" loading="lazy">
+            <p class="bubble">“Suggest one pant and one pair of shoes that will go well with the uploaded shirt.”</p>
+          </div>
+          <div class="txt"><b>You ask</b>
+            <p>A photo of a navy shirt and one sentence. This is query 01_01 from the 60-query evaluation set, run against the full 260,490-item catalogue (the live demo’s smaller catalogue has no shoes).</p></div>
+        </div>
+
+        <div class="step">
+          <div class="vis code"><span class="tag">Intake node</span>
+<pre>{
+  "relevant_image_indexes": [],
+  "updated_user_query": "…"
+}</pre></div>
+          <div class="txt"><b>Intake</b>
+            <p>Is this a follow-up? If so, it rewrites the message as a complete standalone request and picks which earlier images still matter. Here it is the first message, so there is nothing to carry over.</p></div>
+        </div>
+
+        <div class="step">
+          <div class="vis code"><span class="tag">Quantifier node · recorded output</span>
+<pre>{
+  "num_recommendations": 2,
+  "item_types": ["pants", "shoes"]
+}</pre></div>
+          <div class="txt"><b>Quantifier</b>
+            <p>Pins down the contract before any searching: how many items, and which types. A rule-based check later compares the final answer against exactly this, which is how the evaluation verifies the “right number of items” (60 of 60).</p></div>
+        </div>
+
+        <div class="step">
+          <div class="vis code"><span class="tag">Intent + Vision nodes</span>
+<pre>vlm_instructions: "what should
+  the vision model look at?"
+
+{
+  "image_description": "…"
+}</pre></div>
+          <div class="txt"><b>Intent and Vision</b>
+            <p>Because an image is attached, the agent first decides what to look at and then has a vision model describe the shirt in those terms. Text-only requests skip these two nodes.</p></div>
+        </div>
+
+        <div class="step">
+          <div class="vis code"><span class="tag">Description generator node</span>
+<pre>{
+  "items": [
+    { "item_type": "pants",
+      "description": "…" },
+    { "item_type": "shoes",
+      "description": "…" }
+  ]
+}</pre></div>
+          <div class="txt"><b>Description generator</b>
+            <p>Writes one catalogue-style description per item, in the same terse voice as the catalogue itself, and retries until the item count and types match the quantifier’s contract.</p></div>
+        </div>
+
+        <div class="step">
+          <div class="vis picks">
+            <figure><img src="assets/frag/01_01_rec_1.jpg" alt="Navy trousers" width="256" height="256" loading="lazy"><figcaption>Slim-fit garment-washed cotton trousers in navy. Mid-rise. Six-pocket styling. Buttoned logo patch at leg. Zip-fly. Black hardware.</figcaption></figure>
+            <figure><img src="assets/frag/01_01_rec_2.jpg" alt="Burgundy loafers" width="256" height="256" loading="lazy"><figcaption>Buffed leather loafers in dark ‘bordeaux’ burgundy. Round moc toe. Treaded rubber sole in black.</figcaption></figure>
+          </div>
+          <div class="txt"><b>Catalogue search</b>
+            <p>A tool-using agent per description: list the categories, run a semantic search over image embeddings, look at the candidate photos, and pick one id. The id must be one the search actually returned, so the agent can’t invent a product. These are the two items it chose.</p></div>
+        </div>
+
+        <div class="step">
+          <div class="vis code"><span class="tag">Critique node</span>
+<pre>{
+  "satisfactory": "Yes" | "No",
+  "correction": "at most 3
+    sentences, or empty"
+}</pre></div>
+          <div class="txt"><b>Self-critique</b>
+            <p>A Self-RAG-style check: do these picks satisfy the request? If not, a short correction restating what the request needs goes back to the description generator. This can repeat up to three times.</p></div>
+        </div>
+
+        <div class="step">
+          <div class="vis quote">
+            <p>“You’re looking for a coordinated look with your navy shirt. Item 1, the slim-fit navy trousers, perfectly matches the shirt’s color, ensuring a cohesive outfit. Item 2, the dark burgundy loafers, adds a sophisticated touch that contrasts nicely with the navy, providing a stylish and polished appearance. Together, these items create a well-balanced and fashionable ensemble.”</p>
+          </div>
+          <div class="txt"><b>Explanation</b>
+            <p>The final message to the user, written once the picks are settled. A test checks that the explanation never mentions an item that isn’t in the results.</p></div>
+        </div>
+
+        <div class="step">
+          <div class="vis verdict">
+            <table>
+              <tr><th>Visual grounding</th><td>9</td></tr>
+              <tr><th>Item suitability</th><td>9</td></tr>
+              <tr><th>Completeness</th><td>10</td></tr>
+              <tr class="tot"><th>Weighted score</th><td>9.5</td></tr>
+            </table>
+            <p class="small">Judge: Claude Haiku 4.5. Agent: Amazon Nova Lite. 16.0 s, 19,855 tokens.</p>
+          </div>
+          <div class="txt"><b>The judge’s verdict</b>
+            <p>A different model scores each answer, and writes its reasoning before the number:</p>
+            <blockquote>“The navy slim-fit trousers are an excellent match for the navy shirt, creating a cohesive monochromatic look, while the burgundy loafers provide a sophisticated accent color that complements without clashing.”</blockquote>
+            <blockquote>“The response fully addresses the user’s request by providing exactly one pair of pants and one pair of shoes as requested.”</blockquote></div>
+        </div>
+
+      </div>
+      <p class="note">The evaluation logs keep the final picks, explanation and judge reasoning, but not each node’s intermediate text, so the cards for the intake, vision, description and critique steps show the structured shape each node must return. The chat app streams the live values for every step.</p>
     </section>
 
     <section class="band">
-      <h3>By the numbers</h3>
+      <h3><i>04</i> By the numbers</h3>
       <div class="stats">
         <div><strong>260,490</strong><span>catalogue items indexed in Qdrant</span></div>
         <div><strong>60 / 60</strong><span>evaluation queries completed</span></div>
@@ -180,25 +317,51 @@
         <div><strong>~$2</strong><span>per month to host on AWS</span></div>
         <div><strong>190</strong><span>offline tests, 94% coverage</span></div>
       </div>
-      <p class="note">Evaluation: agent Amazon Nova Lite, judge Claude Haiku 4.5 (a different model on purpose, because self-judging inflates scores). Failed queries are counted, not dropped, so a score always comes with its completion rate. The deployed demo uses a smaller 10k-item collection.</p>
+      <p class="note">Evaluation: agent Amazon Nova Lite, judge Claude Haiku 4.5 (a different model on purpose, because self-judging inflates scores). Failed queries are counted, not dropped, so a score always comes with its completion rate. The whole 60-query run cost about $0.30. The deployed demo searches a 10,000-photo slice (about 2,500 distinct products) with no shoes or bags.</p>
     </section>
 
     <section class="band">
-      <h3>Highlights</h3>
+      <h3><i>05</i> The AWS architecture</h3>
+      <p class="lead">The deployed demo is built from the pieces below, all defined in CloudFormation. A request travels from the browser through CloudFront to a Graviton instance, which calls Bedrock for the models and reads and writes S3 and DynamoDB.</p>
+      <div class="aws">
+
+        <article class="svc"><span class="ico"><svg><use href="#i-edge"/></svg></span><div><h4>CloudFront</h4><p>The public front door: a free HTTPS <code>*.cloudfront.net</code> address that carries both normal requests and the chat’s WebSocket, and forwards them to the instance.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-fn"/></svg></span><div><h4>CloudFront Function + KeyValueStore</h4><p>Reads one key, the instance’s current public DNS name, and routes to it. When the instance is stopped it serves the “demo is asleep” page with the wake button. The instance registers itself on boot, so there is no Elastic IP to pay for.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-lambda"/></svg></span><div><h4>Lambda (wake)</h4><p>Behind a function URL, it starts the stopped instance when someone presses the button, capped at six wakes per UTC day so a bored visitor can’t run up the bill.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-ec2"/></svg></span><div><h4>EC2 (t4g.small, Graviton)</h4><p>One small server that runs the whole app in containers: the Chainlit UI, the MCP tool server and Qdrant. It stops itself 30 minutes after the last chat message, which is what keeps the cost near $2 a month.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-vec"/></svg></span><div><h4>Qdrant (on the instance)</h4><p>The vector database holding the 10,000 Nova image embeddings. On first boot it is restored from a snapshot in S3, then answers every semantic search.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-ai"/></svg></span><div><h4>Bedrock</h4><p>All the model calls: Claude Haiku 4.5 or Nova Lite for the agent’s reasoning and vision, and Nova Multimodal Embeddings to turn queries into vectors. A client-side rate limiter respects the account’s quota.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-s3"/></svg></span><div><h4>S3</h4><p>Three buckets: the product catalogue (PNGs and metadata as Parquet), the images users upload in chat, and the artifacts bucket holding the Qdrant snapshot. The catalogue is read from S3 in every mode.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-db"/></svg></span><div><h4>DynamoDB</h4><p>Three tables: LangGraph checkpoints (so a conversation resumes after the instance sleeps), chat history, and the usage counters behind the daily message caps, which expire on a TTL.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-user"/></svg></span><div><h4>Cognito</h4><p>Sign-in for the chat app, with open sign-up and an emailed confirmation code, through a hosted login page.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-sliders"/></svg></span><div><h4>Systems Manager Parameter Store</h4><p>Holds the app’s configuration and secrets. The instance writes its env file from it on boot, and the idle timer reads the deployment mode from it every five minutes.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-box"/></svg></span><div><h4>ECR</h4><p>The private image registry. CI pushes an arm64 image here and the instance pulls it; only the last five images are kept.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-shield"/></svg></span><div><h4>IAM</h4><p>A least-privilege instance role: Bedrock on only the chosen models, and only FRAG’s own buckets, tables and parameters.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-net"/></svg></span><div><h4>VPC</h4><p>One public subnet and a security group, plus S3 and DynamoDB gateway endpoints, which are free, so storage traffic stays off the public internet.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-bell"/></svg></span><div><h4>Budgets, SNS and CloudWatch alarms</h4><p>A $25 monthly budget with alert emails at 50, 80 and 100%. At 100% a budget action stops the instance and attaches a deny policy for Bedrock, so open sign-up stays safe.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-layers"/></svg></span><div><h4>CloudFormation</h4><p>Eleven stacks, one per layer (storage, auth, network, compute, edge and so on), changed only through reviewed change sets that may not replace or remove anything.</p></div></article>
+        <article class="svc"><span class="ico"><svg><use href="#i-ci"/></svg></span><div><h4>GitHub Actions + OIDC</h4><p>Every pull request runs lint, 190 offline tests and template checks. A merge to main builds the image and rolls the instance, signing in to AWS through OIDC, with no stored keys.</p></div></article>
+
+      </div>
+      <p class="note">Icons are simplified drawings, not the official AWS artwork.</p>
+    </section>
+
+    <section class="band">
+      <h3><i>06</i> Highlights</h3>
       <ul class="hl">
         <li><b>Two embedding backends.</b> Local Marqo-FashionSigLIP over 260k items, or Amazon Nova Multimodal Embeddings over a 10k collection. One setting switches them, and a startup check rejects a mismatched collection.</li>
         <li><b>Swappable LLMs.</b> Claude Haiku 4.5 or Nova Lite on AWS Bedrock, or a local vision model on Ollama for free development.</li>
         <li><b>MCP tool server.</b> Catalogue tools run in-process or behind a FastMCP server over streamable HTTP, with identical output either way.</li>
-        <li><b>Data pipeline.</b> 14 GB HDF5 converted to sharded images and Parquet; parallel, idempotent and resumable.</li>
+        <li><b>Four checkpointers.</b> Memory, SQLite, Postgres or DynamoDB, chosen by one setting.</li>
+        <li><b>Honest evaluation.</b> 60 curated queries, a judge from a different model, and a completion rate reported with every score.</li>
         <li><b>Spend guards.</b> Per-user and global daily caps, a monthly budget with alerts, and budget actions that stop the instance if the bill reaches the limit.</li>
-        <li><b>Infrastructure as code.</b> Eleven CloudFormation stacks changed only through reviewed change sets; merges to main deploy through GitHub OIDC with no stored AWS keys.</li>
       </ul>
     </section>
 
     <section class="band">
-      <h3>Built with</h3>
+      <h3><i>07</i> Built with</h3>
       <div class="chips">
-        <span>Python 3.13</span><span>LangGraph</span><span>Pydantic</span><span>FastMCP</span><span>Qdrant</span><span>Marqo-FashionSigLIP</span><span>AWS Bedrock</span><span>CloudFront</span><span>EC2 Graviton</span><span>DynamoDB</span><span>S3</span><span>Cognito</span><span>CloudFormation</span><span>Chainlit</span><span>Ollama</span><span>pytest</span><span>Ruff</span><span>GitHub Actions</span>
+        <span>Python 3.13</span><span>LangGraph</span><span>Pydantic</span><span>FastMCP</span><span>Qdrant</span><span>Marqo-FashionSigLIP</span><span>AWS Bedrock</span><span>CloudFront</span><span>EC2 Graviton</span><span>DynamoDB</span><span>S3</span><span>Cognito</span><span>CloudFormation</span><span>Chainlit</span><span>Ollama</span><span>uv</span><span>pytest</span><span>Ruff</span><span>GitHub Actions</span>
       </div>
     </section>
 
@@ -291,30 +454,37 @@
 
     <section class="band">
       <h3><i>05</i> See it work: a drilling-rig demo</h3>
-      <p class="lead">A simulated oil rig with seven logged sensors and two hidden causes (rock hardness, bit wear). The true graph is known, so we can check the answer. The code lives in <code>interview_demo/</code> in the repo.</p>
-      <div class="demo">
+      <p class="lead">Click any figure to open it full size. A simulated oil rig with seven logged sensors and two hidden causes (rock hardness, bit wear). The true graph is known, so we can check the answer. The code lives in <code>interview_demo/</code> in the repo.</p>
+      <div class="demo big">
         <figure>
-          <img src="assets/demo/1_ground_truth.png" alt="Ground truth drilling graph" loading="lazy">
+          <a href="assets/demo/1_ground_truth.png" target="_blank" rel="noopener" title="Open full size"><img src="assets/demo/1_ground_truth.png" alt="Ground truth drilling graph" loading="lazy"></a>
           <figcaption><b>1. The truth.</b> Soft rock makes the bit bite deeper, raising torque <em>and</em> rate of penetration (ROP). A worn bit raises torque <em>and</em> vibration. The algorithm sees only the seven sensors and must recover the graph on the right, where red ↔ means a shared hidden cause.</figcaption>
         </figure>
         <figure>
-          <img src="assets/demo/2_naive_regression.png" alt="Naive regression results" loading="lazy">
+          <a href="assets/demo/2_naive_regression.png" target="_blank" rel="noopener" title="Open full size"><img src="assets/demo/2_naive_regression.png" alt="Naive regression results" loading="lazy"></a>
           <figcaption><b>2. The obvious analysis fails.</b> Regress ROP on everything upstream and weight-on-bit comes out <em>negative</em> (truth: positive), while torque and vibration look like strong drivers (truth: zero). Torque is a collider, and adjusting for it opens a false path.</figcaption>
         </figure>
         <figure>
-          <img src="assets/demo/3_cmaes_bic_convergence.png" alt="CMA-ES BIC convergence" loading="lazy">
+          <a href="assets/demo/3_cmaes_bic_convergence.png" target="_blank" rel="noopener" title="Open full size"><img src="assets/demo/3_cmaes_bic_convergence.png" alt="CMA-ES BIC convergence" loading="lazy"></a>
           <figcaption><b>3. Watch the search.</b> CMA-ES explores ℝ<sup>d²</sup>, Vec2ADMG turns each point into a valid graph, and RICF + BIC scores it. The best score falls toward the dashed line, the BIC of the true graph.</figcaption>
         </figure>
         <figure>
-          <img src="assets/demo/4_recovered_vs_truth.png" alt="Recovered graphs compared with truth" loading="lazy">
+          <a href="assets/demo/4_recovered_vs_truth.png" target="_blank" rel="noopener" title="Open full size"><img src="assets/demo/4_recovered_vs_truth.png" alt="Recovered graphs compared with truth" loading="lazy"></a>
           <figcaption><b>4. Recovered vs. truth.</b> Left: a method that assumes no hidden causes gets the direction of torque wrong. Middle: the thesis method recovers the exact equivalence class with identical BIC; its remaining difference is edges observational data cannot separate. Right: add one line of domain knowledge (which sensors the crew sets) and the structural error drops to zero.</figcaption>
         </figure>
         <figure>
-          <img src="assets/demo/5_effect_estimates.png" alt="What-if effect estimates" loading="lazy">
+          <a href="assets/demo/5_effect_estimates.png" target="_blank" rel="noopener" title="Open full size"><img src="assets/demo/5_effect_estimates.png" alt="What-if effect estimates" loading="lazy"></a>
           <figcaption><b>5. Why it matters.</b> “Will a vibration damper reduce torque?” “Will a torque limiter slow ROP?” Naive regression gets 4 of 5 what-if questions wrong, the no-hidden-cause baseline gets 2 wrong, and the ADMG gets all 5 right.</figcaption>
         </figure>
       </div>
-      <p class="note"><b>Limits, said plainly.</b> Linear-Gaussian and i.i.d. data only (real rig logs are time series with regime changes); some edges are identifiable only up to an equivalence class; “bow” structures are not identifiable. In this demo the search recovers the true graph for 6 of 9 random seeds at the default budget, and the other 3 get stuck in a local optimum, which is why the thesis uses restarts and larger budgets.</p>
+      <h4 class="sub">Demo Limitations</h4>
+      <ul class="lim">
+        <li>Linear-Gaussian, i.i.d. data only. Real rig logs are time series with regime changes, so they need time-series or nonstationary methods.</li>
+        <li>Some edges are identifiable only up to an equivalence class: data alone cannot separate “X causes Y” from “X and Y share a hidden cause”.</li>
+        <li>“Bow” structures (a hidden cause plus a direct effect between the same pair) are not identifiable.</li>
+        <li>At the default budget the search recovers the true graph for 6 of 9 random seeds. The other 3 stop in a local optimum, which is why the thesis uses restarts and larger budgets.</li>
+        <li>The demo stops the search once it reaches the true graph’s BIC, to save time. The experiments in the thesis run the full budget.</li>
+      </ul>
     </section>
 
     <div class="p-foot"><a class="pill" data-go="thesis" href="#thesis">← Back to the thesis</a></div>

@@ -8,7 +8,7 @@
     const p = byId[id] || byId.home;
     id = p.id;
     if (instant) track.style.transition = "none";
-    track.style.transform = `translate(${-p.dataset.x * 100}vw, ${-p.dataset.y * 100}dvh)`;
+    track.style.transform = `translate(${-p.dataset.x * 50}%, ${-p.dataset.y * 33.3333}%)`;
     if (instant) { void track.offsetWidth; track.style.transition = ""; }
     panels.forEach((q) => {
       const on = q === p;
