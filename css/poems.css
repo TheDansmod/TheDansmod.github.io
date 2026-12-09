@@ -1,0 +1,113 @@
+/* ---------- home: the new left arrow ---------- */
+.home .arrow.left{color:#0f1b2d}
+
+/* ---------- personals (-1,0) ---------- */
+.personals{display:flex;background:#0b0b0d;--arrow-bg:#f1e6cf;--arrow-fg:#111}
+.pcard{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;
+  padding:clamp(1.5rem,4vw,4rem);border-left:1px solid rgba(255,255,255,.14);overflow:hidden}
+.pcard:first-child{border-left:0}
+.pcard .display{font-size:clamp(3rem,7.5vw,8rem);color:#f4ead7}
+.pcard .subtitle{font-size:clamp(1.1rem,1.8vw,1.6rem);color:#f0c987;margin-top:1rem}
+.pc-n{position:absolute;top:clamp(1.2rem,3vh,2rem);left:clamp(1.5rem,4vw,4rem);font-size:.75rem;letter-spacing:.18em;opacity:.6}
+.pcard.live{background:linear-gradient(165deg,#16213d 0%,#2c1f45 55%,#5a2b3a 120%);cursor:pointer}
+.pcard.live::before{content:"“";position:absolute;right:clamp(1rem,3vw,3rem);top:clamp(2rem,8vh,5rem);font-family:var(--serif);font-size:clamp(12rem,24vw,26rem);line-height:.8;color:rgba(240,201,135,.09);pointer-events:none;transition:transform .6s var(--ease)}
+.pcard.live:hover::before{transform:translateY(1.2rem)}
+.pc-go{display:inline-flex;align-items:center;gap:.6rem;margin-top:2rem;padding:.7rem 1.1rem;border:1px solid rgba(255,255,255,.6);border-radius:999px;font-size:.82rem;font-weight:500;letter-spacing:.04em;transition:background .25s,color .25s}
+.pc-go svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.pcard.live:hover .pc-go,.pcard.live:focus-visible .pc-go{background:#f1e6cf;color:#111;border-color:#f1e6cf}
+.pcard.live:hover .pc-go svg{transform:translateY(3px)}
+.pcard.soon{background:#121214;cursor:default}
+.pcard.soon:nth-of-type(3){background:#0e0e10}
+.pcard.soon .display{font-size:clamp(1.6rem,3vw,3rem);color:rgba(255,255,255,.28)}
+
+/* ---------- poem themes: colour + a title face and a body face per poem ---------- */
+.t-fell{--bg:#1c1812;--ink:#efe3c8;--accent:#c99a58;--tfont:"IM Fell English",Georgia,serif;--bfont:"IM Fell English",Georgia,serif;
+  background:radial-gradient(120% 90% at 80% 0%,#2b241a 0%,#1c1812 60%,#141109 100%)}
+.t-night{--bg:#0d0b22;--ink:#ebe6ff;--accent:#e9c46a;--tfont:"Cinzel Decorative",Georgia,serif;--bfont:"Cormorant Garamond",Georgia,serif;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 72% 12%,#fff9 50%,transparent),
+    radial-gradient(1.5px 1.5px at 86% 64%,#fff6 50%,transparent),radial-gradient(1px 1px at 30% 78%,#fff7 50%,transparent),
+    radial-gradient(1px 1px at 55% 40%,#fff5 50%,transparent),radial-gradient(2px 2px at 92% 30%,#e9c46a99 50%,transparent),
+    radial-gradient(120% 80% at 50% 120%,#3a2468 0%,#0d0b22 70%)}
+.t-case{--bg:#efe6d2;--ink:#1d1b18;--accent:#b0302a;--tfont:"Special Elite","Courier New",monospace;--bfont:"Courier Prime","Courier New",monospace;
+  background:#efe6d2 repeating-linear-gradient(0deg,transparent 0 31px,rgba(80,60,30,.07) 31px 32px)}
+.t-lab{--bg:#0d1b22;--ink:#dcefee;--accent:#5fd3c3;--tfont:"IBM Plex Mono",ui-monospace,monospace;--bfont:"IBM Plex Serif",Georgia,serif;
+  background:linear-gradient(rgba(95,211,195,.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(95,211,195,.07) 1px,transparent 1px) 0 0/28px 28px,#0d1b22}
+.t-saffron{--bg:#2a100b;--ink:#fbead6;--accent:#ff9f43;--tfont:"Yatra One","Tiro Devanagari Hindi",serif;--bfont:"Tiro Devanagari Hindi",serif;
+  background:radial-gradient(110% 80% at 0% 100%,#6b2410 0%,#2a100b 65%)}
+.t-soil{--bg:#17200f;--ink:#eef0dc;--accent:#b9d36a;--tfont:"Fraunces",Georgia,serif;--bfont:"Fraunces",Georgia,serif;
+  background:linear-gradient(180deg,#1b2612 0%,#17200f 55%,#2b2014 100%)}
+[class*=" t-"],[class^="t-"]{color:var(--ink)}
+
+/* ---------- poems grid (-1,1) ---------- */
+.poems{background:#0b0b0d;--arrow-bg:#f1e6cf;--arrow-fg:#111}
+.pgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));grid-template-rows:repeat(var(--rows,1),minmax(0,1fr))}
+.pcell{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:.6rem;min-width:0;
+  padding:clamp(1.2rem,2.6vw,2.6rem);border-left:1px solid rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12);overflow:hidden;cursor:pointer;
+  transition:filter .3s}
+.pcell::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--accent);transition:box-shadow .3s;pointer-events:none}
+.pcell:hover::after,.pcell:focus-visible::after{box-shadow:inset 0 0 0 3px var(--accent)}
+.pcell:hover{filter:brightness(1.12)}
+.pcell .pc-n{left:clamp(1.2rem,2.6vw,2.6rem);color:var(--accent);opacity:.9}
+.pc-title{font-family:var(--tfont);font-size:clamp(1.6rem,2.8vw,2.9rem);line-height:1.08;color:var(--ink)}
+.pc-sub{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--accent)}
+.pc-first{font-family:var(--bfont);font-style:italic;font-size:clamp(.95rem,1.15vw,1.1rem);line-height:1.45;opacity:.72;max-width:26rem}
+.t-case .pc-first,.t-lab .pc-first{font-style:normal}
+
+/* ---------- a poem page ---------- */
+.poem{--arrow-bg:var(--accent);--arrow-fg:var(--bg)}
+.poem .p-scroll{padding:0 1.5rem 6rem;scrollbar-color:var(--accent) transparent}
+.verse{max-width:42rem;margin:0 auto;padding:clamp(5rem,15vh,9rem) 0 2rem 3.6rem}
+.kicker{font-family:var(--sans);font-size:.75rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.kicker span{opacity:.55}
+.ptitle{text-wrap:balance;font-family:var(--tfont);font-weight:400;font-size:clamp(2.6rem,6vw,5rem);line-height:1.06;margin:.8rem 0 .4rem;color:var(--ink)}
+.psub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.6rem);color:var(--accent)}
+.lines{margin-top:clamp(2rem,6vh,3.4rem);font-family:var(--bfont);font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.75}
+.stanza+.stanza{margin-top:1.55em}
+.ln{display:block;position:relative;padding-left:1.4em;text-indent:-1.4em}
+.ln i{position:absolute;left:-3.6rem;top:0;width:2.4rem;text-align:right;text-indent:0;font-style:normal}
+.ln i b{font-family:var(--sans);font-style:normal;font-weight:500;font-size:.68rem;letter-spacing:.06em;color:var(--accent);opacity:.7;font-variant-numeric:tabular-nums}
+.fin{margin-top:2.6rem;font-family:var(--tfont);font-size:2.4rem;line-height:1;color:var(--accent)}
+
+/* per-poem type tuning */
+.t-night .lines{font-size:clamp(1.3rem,1.95vw,1.7rem);line-height:1.6;font-weight:500}
+.t-night .ptitle{font-weight:700;letter-spacing:.01em}
+.t-fell .lines{font-size:clamp(1.3rem,1.9vw,1.65rem)}
+.t-case .ptitle{letter-spacing:.02em}
+.t-case .lines{font-size:clamp(1.05rem,1.5vw,1.3rem)}
+.t-case .stanza{border-left:2px solid transparent}
+.t-lab .ptitle{font-weight:500;letter-spacing:-.02em}
+.t-lab .lines{font-weight:300}
+.t-saffron .ptitle{line-height:1.3;font-size:clamp(2.2rem,4.6vw,4rem)}
+.t-saffron .lines{font-size:clamp(1.3rem,1.9vw,1.65rem);line-height:1.9}
+.t-soil .ptitle{font-style:italic;font-weight:400;font-variation-settings:"opsz" 144}
+.t-soil .lines{font-weight:300;font-variation-settings:"opsz" 24}
+
+/* poem-page controls */
+.poem .arrow{opacity:.6}
+.pill.all{position:absolute;z-index:6;top:1rem;right:1.6rem;border-color:currentColor;background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pill.all:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.t-case .arrow:hover{color:#efe6d2}
+
+/* ---------- small screens ---------- */
+@media (max-width:860px){
+  .home .arrow.left{top:auto;bottom:1rem;left:.7rem;right:auto;translate:0;color:#fff}
+  .home .arrow.down{left:50%;translate:-50% 0}
+  .personals{flex-direction:column}
+  .pcard{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding:1.4rem 1.3rem}
+  .pcard:first-child{border-top:0;flex:2 1 0}
+  .pcard .display{font-size:clamp(3rem,18vw,6rem)}
+  .pc-n{top:1rem;left:1.3rem}
+  .pcard.soon{justify-content:center}
+  .pcard.soon .display{font-size:1.8rem}
+  .pgrid{overflow-y:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(30vh,auto);padding-top:3.6rem}
+  .pcell{padding:1.1rem 1rem;gap:.4rem}
+  .pcell .pc-n{top:.9rem;left:1rem}
+  .pc-title{font-size:1.45rem}
+  .pc-first{font-size:.85rem}
+  .poem .p-scroll{padding:0 1.1rem 6.5rem}
+  .verse{padding:4.6rem 0 1rem 2.1rem}
+  .ln i{left:-2.4rem;width:1.7rem}
+  .poem .arrow.left{top:auto;bottom:1rem;left:.7rem;right:auto;translate:0}
+  .pill.all{top:.7rem;right:.7rem;padding:.55rem .9rem}
+}

@@ -19,11 +19,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- world / panels ---------- */
 .world{position:absolute;inset:0;overflow:hidden}
-.track{position:absolute;left:0;top:0;width:200%;height:300%;transition:transform 1s var(--ease);will-change:transform}
-.panel{position:absolute;width:50%;height:33.3333%;left:0;top:0;overflow:hidden;contain:layout paint}
-.panel[data-x="1"]{left:50%}
-.panel[data-y="1"]{top:33.3333%}
-.panel[data-y="2"]{top:66.6667%}
+.track{position:absolute;left:0;top:0;width:100%;height:100%;transition:transform 1s var(--ease);will-change:transform}
+.panel{position:absolute;width:100%;height:100%;left:0;top:0;overflow:hidden;contain:layout paint}
 .panel[inert]{visibility:hidden;transition:visibility 0s 1s}
 
 .display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
@@ -85,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .details .p-head .subtitle{max-width:40rem}
 .contact{padding:1.8rem 0}
 .contact .meta{margin:1.1rem 0 0}
-.details .band>h3{margin-bottom:.4rem}
+.details .band:not(.contact)>h3{margin-bottom:.4rem}
 
 .timeline{position:relative}
 .timeline::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:7px;background:var(--accent);border-radius:4px}

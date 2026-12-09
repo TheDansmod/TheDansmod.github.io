@@ -7,11 +7,14 @@
 <meta name="description" content="Portfolio of Danish Shakeel Mohammad: applied AI engineer. FRAG, a fashion recommendation RAG agent, and an MSc thesis on causal discovery.">
 <link rel="preload" href="assets/fonts/anton-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/katex/katex.css">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/poem-fonts.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/poems.css?v=1">
 <script src="js/config.js?v=4"></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="assets/katex/auto-render.min.js" defer></script>
-<script src="js/main.js?v=5" defer></script>
+<script src="js/poems.js?v=1" defer></script>
+<script src="js/main.js?v=6" defer></script>
 </head>
 <body>
 
@@ -19,14 +22,34 @@
 <div class="track" id="track">
 
 <!-- ============================================================ HOME (0,0) -->
-<section class="panel home" id="home" data-x="0" data-y="0" data-right="details" data-down="frag" aria-label="Home">
+<section class="panel home" id="home" data-x="0" data-y="0" data-left="personals" data-right="details" data-down="frag" aria-label="Home">
   <img class="home-img" src="assets/img/hero.jpg" alt="Danish smiling, sitting on a fort wall above misty hills">
   <div class="home-text">
     <h1 class="display">TheDansmod</h1>
     <p class="subtitle">Danish Shakeel Mohammad</p>
   </div>
+  <button class="arrow left" data-go="personals"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Personals</span></button>
   <button class="arrow right" data-go="details"><span class="lbl">Details</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   <button class="arrow down" data-go="frag"><span class="lbl">Projects</span><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+</section>
+
+<!-- ============================================================ PERSONALS (-1,0) -->
+<section class="panel personals" id="personals" data-x="-1" data-y="0" data-right="home" data-down="poems" aria-label="Personals">
+  <button class="pcard live" data-go="poems">
+    <span class="pc-n">01</span>
+    <span class="display">Poems</span>
+    <span class="subtitle">Verse, written over the years</span>
+    <span class="pc-go">Read <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+  </button>
+  <div class="pcard soon" aria-disabled="true"><span class="pc-n">02</span><span class="display">Coming soon</span></div>
+  <div class="pcard soon" aria-disabled="true"><span class="pc-n">03</span><span class="display">Coming soon</span></div>
+  <button class="arrow right" data-go="home"><span class="lbl">Home</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</section>
+
+<!-- ============================================================ POEMS GRID (-1,1); poem pages are built from js/poems.js -->
+<section class="panel poems" id="poems" data-x="-1" data-y="1" data-up="personals" aria-label="Poems">
+  <div class="pgrid" id="pgrid"></div>
+  <button class="arrow top" data-go="personals"><span class="lbl">Personals</span><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 </section>
 
 <!-- ============================================================ DETAILS (1,0) -->
@@ -44,6 +67,7 @@
     </header>
 
     <section class="band contact">
+      <h3><i>01</i> Get in touch</h3>
       <div class="btns">
         <a class="pill solid" href="mailto:mohammadsdanish@gmail.com">Email &middot; mohammadsdanish@gmail.com</a>
         <a class="pill" href="tel:+447823781284">UK &middot; +44 78237 81284</a>
@@ -55,7 +79,7 @@
     </section>
 
     <section class="band">
-      <h3><i>01</i> Work &amp; education</h3>
+      <h3><i>02</i> Work &amp; education</h3>
     <div class="timeline">
 
       <article class="entry">
