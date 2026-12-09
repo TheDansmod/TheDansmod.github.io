@@ -39,6 +39,7 @@
     const t = e.target.closest("[data-go]");
     if (!t) return;
     e.preventDefault();
+    if (t.closest("#map")) { if (dragged) return; closeMap(); show(t.dataset.go, { instant: true }); return; }
     show(t.dataset.go);
   });
 
@@ -46,6 +47,9 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest("input, textarea")) return;
+    if (isMapOpen()) { mapKeys(e); return; }
+    if (e.key === "m" || e.key === "M") { e.preventDefault(); openMap(); return; }
     const p = byId[current];
     const map = { ArrowRight: "right", ArrowLeft: "left", ArrowDown: "down", ArrowUp: "up" };
     const dir = map[e.key];
@@ -56,6 +60,147 @@
     const to = p.dataset[dir];
     if (to) { e.preventDefault(); show(to); }
   });
+
+  // ---------------------------------------------------------------- site map
+  // Every page as a fixed-size live thumbnail, placed at its spot in the net.
+  // The map scrolls both ways (and drags with the mouse); zoom changes thumbnail size.
+  const mapEl = document.getElementById("map");
+  const mapScroll = mapEl.querySelector(".map-scroll");
+  const mapCanvas = mapEl.querySelector(".map-canvas");
+  const zoomOut = document.getElementById("map-zoom-out"), zoomIn = document.getElementById("map-zoom-in"), zoomReset = document.getElementById("map-zoom-reset");
+  const GAP = 18, PAD = 56, LABEL = 30, ZMIN = 110, ZMAX = 960;
+  const baseTw = () => (innerWidth < 700 ? 150 : 280);
+  let tw = 0, builtFor = "", dragged = false;
+  const isMapOpen = () => mapEl.classList.contains("open");
+
+  function buildMap() {
+    const vw = innerWidth, vh = innerHeight;
+    builtFor = vw + "x" + vh;
+    mapCanvas.innerHTML = "";
+    mapCanvas.style.setProperty("--vw", vw + "px");
+    mapCanvas.style.setProperty("--vh", vh + "px");
+    panels.forEach((p) => {
+      const cell = document.createElement("button");
+      cell.className = "mcell";
+      cell.dataset.go = p.id;
+      cell.style.setProperty("--col", +p.dataset.x - minX);
+      cell.style.setProperty("--row", +p.dataset.y);
+      const label = p.dataset.label || p.getAttribute("aria-label");
+      cell.setAttribute("aria-label", "Go to " + label);
+      const c = p.cloneNode(true);
+      c.removeAttribute("id"); c.removeAttribute("inert"); c.removeAttribute("aria-hidden");
+      c.style.cssText = "left:0;top:0;width:100%;height:100%";
+      c.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+      c.querySelectorAll("[data-go]").forEach((n) => n.removeAttribute("data-go"));
+      c.querySelectorAll("video").forEach((n) => { n.removeAttribute("autoplay"); n.preload = "none"; });
+      const thumb = document.createElement("span"); thumb.className = "mthumb";
+      const scale = document.createElement("span"); scale.className = "mclone"; scale.inert = true;
+      scale.appendChild(c); thumb.appendChild(scale);
+      const cap = document.createElement("span"); cap.className = "mlabel"; cap.textContent = label;
+      cell.append(thumb, cap);
+      mapCanvas.appendChild(cell);
+    });
+  }
+
+  function setZoom(next, ax = mapScroll.clientWidth / 2, ay = mapScroll.clientHeight / 2) {
+    next = Math.max(ZMIN, Math.min(ZMAX, Math.round(next)));
+    const vw = innerWidth, vh = innerHeight, th = (next * vh) / vw;
+    const W = cols * (next + GAP) - GAP + 2 * PAD, H = rows * (th + LABEL + GAP) - GAP + 2 * PAD;
+    const fx = tw ? (mapScroll.scrollLeft + ax) / mapCanvas.offsetWidth : 0;
+    const fy = tw ? (mapScroll.scrollTop + ay) / mapCanvas.offsetHeight : 0;
+    Object.entries({ "--tw": next + "px", "--th": th + "px", "--s": next / vw, "--gap": GAP + "px", "--pad": PAD + "px", "--lab": LABEL + "px" })
+      .forEach(([k, v]) => mapCanvas.style.setProperty(k, v));
+    mapCanvas.style.width = W + "px";
+    mapCanvas.style.height = H + "px";
+    if (tw) { mapScroll.scrollLeft = fx * W - ax; mapScroll.scrollTop = fy * H - ay; }
+    tw = next;
+    zoomReset.textContent = Math.round((tw / baseTw()) * 100) + "%";
+    zoomOut.disabled = tw <= ZMIN; zoomIn.disabled = tw >= ZMAX;
+  }
+
+  function openMap() {
+    if (builtFor !== innerWidth + "x" + innerHeight) { buildMap(); tw = 0; }
+    if (!tw) setZoom(baseTw());
+    mapEl.hidden = false;
+    document.getElementById("world").inert = true;
+    mapCanvas.querySelectorAll(".mcell").forEach((c) => c.classList.toggle("here", c.dataset.go === current));
+    const here = mapCanvas.querySelector(".mcell.here");
+    requestAnimationFrame(() => {
+      mapEl.classList.add("open");
+      if (here) {
+        mapScroll.scrollLeft = here.offsetLeft + here.offsetWidth / 2 - mapScroll.clientWidth / 2;
+        mapScroll.scrollTop = here.offsetTop + here.offsetHeight / 2 - mapScroll.clientHeight / 2;
+        here.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function closeMap() {
+    mapEl.classList.remove("open");
+    document.getElementById("world").inert = false;
+    setTimeout(() => { if (!isMapOpen()) mapEl.hidden = true; }, 300);
+  }
+
+  function mapKeys(e) {
+    if (e.key === "Escape" || e.key === "m" || e.key === "M") { e.preventDefault(); closeMap(); document.getElementById("map-open").focus(); }
+    else if (e.key === "+" || e.key === "=") { e.preventDefault(); setZoom(tw * 1.25); }
+    else if (e.key === "-" || e.key === "_") { e.preventDefault(); setZoom(tw / 1.25); }
+    else if (e.key === "0") { e.preventDefault(); setZoom(baseTw()); }
+  }
+
+  document.getElementById("map-open").addEventListener("click", openMap);
+  document.getElementById("map-close").addEventListener("click", closeMap);
+  zoomIn.addEventListener("click", () => setZoom(tw * 1.25));
+  zoomOut.addEventListener("click", () => setZoom(tw / 1.25));
+  zoomReset.addEventListener("click", () => setZoom(baseTw()));
+
+  // Ctrl/⌘ + wheel, and trackpad pinch (which browsers report as ctrl + wheel), zoom around the pointer.
+  mapScroll.addEventListener("wheel", (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const r = mapScroll.getBoundingClientRect();
+    setZoom(tw * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+
+  // Mouse drag to pan; a drag never counts as a click on a thumbnail.
+  let drag = null;
+  mapScroll.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, l: mapScroll.scrollLeft, t: mapScroll.scrollTop };
+    dragged = false;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    dragged = true;
+    mapScroll.classList.add("dragging");
+    mapScroll.scrollLeft = drag.l - dx;
+    mapScroll.scrollTop = drag.t - dy;
+  });
+  window.addEventListener("pointerup", () => {
+    drag = null;
+    mapScroll.classList.remove("dragging");
+    setTimeout(() => { dragged = false; }, 0);
+  });
+
+  // Two-finger pinch on touch screens.
+  let pinch = null;
+  const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  mapScroll.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) pinch = { d: dist(e.touches), tw };
+  }, { passive: true });
+  mapScroll.addEventListener("touchmove", (e) => {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    const r = mapScroll.getBoundingClientRect();
+    const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left;
+    const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
+    setZoom(pinch.tw * (dist(e.touches) / pinch.d), cx, cy);
+  }, { passive: false });
+  mapScroll.addEventListener("touchend", (e) => { if (e.touches.length < 2) pinch = null; });
+
+  window.addEventListener("resize", () => { if (isMapOpen() && builtFor !== innerWidth + "x" + innerHeight) { buildMap(); tw = 0; setZoom(baseTw()); } });
 
   // Page entry: honour a #hash so links to a section work.
   show(location.hash.slice(1) || "home", { push: false, instant: true });
@@ -91,6 +236,8 @@
 
     list.forEach((p, i) => {
       const id = "poem-" + p.id, num = String(i + 1).padStart(2, "0");
+      // Hindi poems number their lines (and the kicker) in Devanagari digits
+      const digits = (t) => (p.lang === "hi" ? String(t).replace(/\d/g, (d) => "०१२३४५६७८९"[d]) : String(t));
       const lang = p.lang ? ` lang="${p.lang}"` : "";
       const stanzas = p.text.trim().split(/\n\s*\n/).map((s) => s.split("\n").map((l) => l.trim()));
       const first = stanzas[0][0].replace(/[\s,;:.–—-]+$/, "");
@@ -108,16 +255,17 @@
       let ln = 0;
       const body = stanzas.map((s) => '<div class="stanza">' + s.map((l) => {
         ln++;
-        return `<span class="ln"><i aria-hidden="true">${ln % 2 === 0 ? `<b>${ln}</b>` : ""}</i>${esc(l)}</span>`;
+        return `<span class="ln"><i aria-hidden="true">${ln % 2 === 0 ? `<b>${digits(ln)}</b>` : ""}</i>${esc(l)}</span>`;
       }).join("") + "</div>").join("");
       const newer = i === 0 ? "poems" : "poem-" + list[i - 1].id;
       const older = i < n - 1 ? "poem-" + list[i + 1].id : null;
       frag += `<section class="panel poem t-${p.theme}" id="${id}" data-x="${-2 - i}" data-y="1" data-right="${newer}"${older ? ` data-left="${older}"` : ""} aria-label="${esc(p.title)}">
   <a class="pill all" data-go="poems" href="#poems">All poems</a>
-  ${older ? `<button class="arrow left" data-go="${older}">${arrowL}<span class="lbl">Older</span></button>` : ""}
-  <button class="arrow right" data-go="${newer}"><span class="lbl">${i === 0 ? "All poems" : "Newer"}</span>${arrowR}</button>
+  ${older ? `<button class="arrow left" data-go="${older}" aria-label="Older poem">${arrowL}</button>` : ""}
+  ${i === 0 ? `<button class="arrow right" data-go="poems"><span class="lbl">All poems</span>${arrowR}</button>`
+            : `<button class="arrow right" data-go="${newer}" aria-label="Newer poem">${arrowR}</button>`}
   <div class="p-scroll"><article class="verse"${lang}>
-    <p class="kicker">Poem ${num} <span>/ ${total}</span></p>
+    <p class="kicker">Poem ${digits(num)} <span>/ ${digits(total)}</span></p>
     <h2 class="ptitle">${esc(p.title)}</h2>
     ${p.sub ? `<p class="psub" lang="en">${esc(p.sub)}</p>` : ""}
     <div class="lines">${body}</div>

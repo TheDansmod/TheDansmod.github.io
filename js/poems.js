@@ -177,7 +177,6 @@ Then, as now, Man would have been Human.`
   {
     id: "jeena",
     title: "जीना इसी का नाम है",
-    sub: "This is Life",
     lang: "hi",
     theme: "saffron",
     text: `

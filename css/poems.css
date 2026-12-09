@@ -1,5 +1,5 @@
 /* ---------- home: the new left arrow ---------- */
-.home .arrow.left{color:#0f1b2d}
+
 
 /* ---------- personals (-1,0) ---------- */
 .personals{display:flex;background:#0b0b0d;--arrow-bg:#f1e6cf;--arrow-fg:#111}
@@ -110,4 +110,20 @@
   .ln i{left:-2.4rem;width:1.7rem}
   .poem .arrow.left{top:auto;bottom:1rem;left:.7rem;right:auto;translate:0}
   .pill.all{top:.7rem;right:.7rem;padding:.55rem .9rem}
+}
+
+/* ---------- v2: home arrows sit in the bottom corners, card numbers top-right, Devanagari numerals ---------- */
+.home .arrow.left,.home .arrow.right{top:auto;bottom:1.6rem;translate:0}
+.home .arrow.left,.home .arrow.right{color:#fff;opacity:.8;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.home .arrow.left svg,.home .arrow.right svg{filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
+.home .arrow.right:hover{text-shadow:none}
+.home .arrow.right:hover svg{filter:none}
+.pcard .pc-n,.pcell .pc-n{left:auto;right:clamp(1.2rem,2.6vw,2.6rem)}
+.verse[lang="hi"] .kicker,.verse[lang="hi"] .ln i b{font-family:"Inter","Tiro Devanagari Hindi",serif}
+.verse[lang="hi"] .ln i b{font-size:.82rem;letter-spacing:.02em}
+@media (max-width:860px){
+  .home .arrow.left{bottom:1rem}
+  .home .arrow.right{bottom:1rem;right:.7rem}
+  .home-text{top:4rem}
+  .pcard .pc-n,.pcell .pc-n{left:auto;right:1rem}
 }
