@@ -5,13 +5,11 @@
 .mapbtn svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.7}
 .mapbtn:hover,.mapbtn:focus-visible{opacity:1;background:#f1e6cf;color:#111}
 
-/* ---------- site map overlay ---------- */
-.map{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;color:#fff;
-  background:#0a0a0c radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/22px 22px;
-  opacity:0;transform:scale(1.04);transition:opacity .28s ease,transform .28s ease}
-.map.open{opacity:1;transform:none}
+/* ---------- site map overlay: the site as an unfolded net ---------- */
+.map{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;color:#fff;background:#000;opacity:0;transition:opacity .25s ease}
+.map.open{opacity:1}
 .map[hidden]{display:none}
-.map-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem .8rem 1.4rem;border-bottom:1px solid rgba(255,255,255,.14);background:rgba(10,10,12,.85);backdrop-filter:blur(8px)}
+.map-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem .8rem 1.4rem;border-bottom:1px solid rgba(255,255,255,.14);background:#000;position:relative;z-index:2}
 .map-title{display:flex;align-items:baseline;gap:1.2rem;min-width:0}
 .map-title b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.5rem;letter-spacing:.02em}
 .map-hint{font-size:.78rem;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -21,25 +19,37 @@
 .map-ctl button.close{margin-left:.5rem;font-size:1.4rem}
 .map-ctl button:hover:not(:disabled){background:#f1e6cf;color:#111;border-color:#f1e6cf}
 .map-ctl button:disabled{opacity:.3;cursor:default}
-.map-scroll{flex:1 1 auto;overflow:auto;overscroll-behavior:contain;cursor:grab;scrollbar-color:rgba(255,255,255,.35) transparent}
+.map-scroll{flex:1 1 auto;overflow:auto;overscroll-behavior:contain;cursor:grab;background:#000;scrollbar-color:rgba(255,255,255,.35) transparent}
 .map-scroll.dragging{cursor:grabbing;user-select:none}
-.map-scroll.dragging .mcell{pointer-events:none}
-.map-canvas{position:relative}
-.mcell{position:absolute;display:block;text-align:left;cursor:pointer;
-  left:calc(var(--pad) + var(--col) * (var(--tw) + var(--gap)));
-  top:calc(var(--pad) + var(--row) * (var(--th) + var(--lab) + var(--gap)));
-  width:var(--tw)}
-.mthumb{display:block;position:relative;width:var(--tw);height:var(--th);overflow:hidden;border-radius:6px;background:#111;
-  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.45);transition:box-shadow .2s,transform .2s}
-.mclone{position:absolute;left:0;top:0;width:var(--vw);height:var(--vh);transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+.map-scroll.dragging .mthumb{pointer-events:none}
+.map-canvas{position:relative;perspective:2600px;transform-style:preserve-3d}
+
+/* faces: the root sits at its grid cell; every other face hangs off the edge it shares with its parent */
+.mface{position:absolute;width:var(--tw);height:var(--th);transform-style:preserve-3d;
+  left:calc(var(--dx,0) * var(--tw));top:calc(var(--dy,0) * var(--th))}
+.mface.root{left:calc(var(--pad) + var(--col) * var(--tw));top:calc(var(--pad) + var(--row) * var(--th));transform-origin:50% 50%}
+.mface[data-hinge="r"]{transform-origin:0 50%}
+.mface[data-hinge="l"]{transform-origin:100% 50%}
+.mface[data-hinge="d"]{transform-origin:50% 0}
+.mface[data-hinge="u"]{transform-origin:50% 100%}
+.mthumb{position:absolute;inset:0;display:block;overflow:hidden;background:#111;cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mthumb>*,.mthumb::after{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mback{position:absolute;inset:0;background:#17171a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none}
+.mclone{position:absolute;left:0;top:0;width:var(--vw);height:var(--vh);transform:scale(var(--s));transform-origin:0 0;pointer-events:none;transition:opacity .3s,filter .3s}
 .mclone .panel{position:absolute;visibility:visible}
-.mlabel{display:block;height:var(--lab);padding-top:.45rem;font-size:.74rem;letter-spacing:.06em;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mcell:hover .mthumb,.mcell:focus-visible .mthumb{box-shadow:0 0 0 2px #f1e6cf,0 14px 36px rgba(0,0,0,.55);transform:translateY(-3px)}
-.mcell:focus-visible{outline:none}
-.mcell:hover .mlabel,.mcell:focus-visible .mlabel{color:#fff}
-.mcell.here .mthumb{box-shadow:0 0 0 3px #e8b04b,0 14px 36px rgba(0,0,0,.55)}
-.mcell.here .mlabel{color:#e8b04b}
-.mcell.here .mlabel::after{content:" · you are here"}
+/* fold lines */
+.mthumb::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.16);pointer-events:none;z-index:3;transition:border-color .2s}
+.mthumb:focus-visible{outline:none}
+/* hover: the thumbnail dissolves into its label */
+.mlabel{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:.6rem;text-align:center;
+  font-family:var(--display);text-transform:uppercase;font-size:clamp(.9rem,calc(var(--tw) * .085),2.6rem);line-height:1.05;letter-spacing:.02em;color:#f4ead7;
+  background:rgba(0,0,0,.72);opacity:0;transform:scale(1.06);transition:opacity .3s,transform .3s;pointer-events:none}
+.mthumb:hover .mlabel,.mthumb:focus-visible .mlabel{opacity:1;transform:none}
+.mthumb:hover .mclone,.mthumb:focus-visible .mclone{filter:blur(2px)}
+.mthumb:hover::after,.mthumb:focus-visible::after{border:2px solid #f1e6cf}
+.mthumb.here::after{border:3px solid #e8b04b}
+.mthumb.here .mlabel::after{content:"You are here";position:absolute;left:0;right:0;bottom:12%;font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;color:#e8b04b}
+.map-canvas.folding .mthumb{pointer-events:none}
 
 @media (max-width:860px){
   .mapbtn{top:.7rem;left:.7rem}
@@ -50,4 +60,4 @@
   .map-ctl button{min-width:36px;height:36px}
   .map-ctl button.pct{min-width:54px}
 }
-@media (prefers-reduced-motion:reduce){.map{transition:none}}
+@media (prefers-reduced-motion:reduce){.map,.mlabel,.mclone{transition:none}}

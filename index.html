@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="assets/katex/katex.css">
 <link rel="stylesheet" href="css/poem-fonts.css?v=1">
 <link rel="stylesheet" href="css/style.css?v=6">
-<link rel="stylesheet" href="css/poems.css?v=2">
-<link rel="stylesheet" href="css/map.css?v=1">
+<link rel="stylesheet" href="css/poems.css?v=3">
+<link rel="stylesheet" href="css/map.css?v=2">
 <script src="js/config.js?v=4"></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="assets/katex/auto-render.min.js" defer></script>
 <script src="js/poems.js?v=2" defer></script>
-<script src="js/main.js?v=7" defer></script>
+<script src="js/main.js?v=8" defer></script>
 </head>
 <body>
 
@@ -23,7 +23,7 @@
 <div class="track" id="track">
 
 <!-- ============================================================ HOME (0,0) -->
-<section class="panel home" id="home" data-x="0" data-y="0" data-left="personals" data-right="details" data-down="frag" aria-label="Home">
+<section class="panel home" id="home" data-x="0" data-y="0" data-left="personals" data-right="details" data-down="projects" aria-label="Home">
   <img class="home-img" src="assets/img/hero.jpg" alt="Danish smiling, sitting on a fort wall above misty hills">
   <div class="home-text">
     <h1 class="display">TheDansmod</h1>
@@ -31,7 +31,7 @@
   </div>
   <button class="arrow left" data-go="personals"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Personals</span></button>
   <button class="arrow right" data-go="details"><span class="lbl">Details</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <button class="arrow down" data-go="frag"><span class="lbl">Projects</span><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  <button class="arrow down" data-go="projects"><span class="lbl">Projects</span><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 </section>
 
 <!-- ============================================================ PERSONALS (-1,0) -->
@@ -164,12 +164,31 @@
     </div>
     </section>
 
-    <div class="p-foot"><a class="pill" data-go="frag" href="#frag">See the projects ↓</a></div>
+    <div class="p-foot"><a class="pill" data-go="projects" href="#projects">See the projects ↓</a></div>
   </div>
 </section>
 
-<!-- ============================================================ FRAG (0,1) -->
-<section class="panel card frag" id="frag" data-x="0" data-y="1" data-right="frag-details" data-down="thesis" data-up="home" aria-label="FRAG project">
+<!-- ============================================================ PROJECTS OVERVIEW (0,1); projects unroll downwards from here -->
+<section class="panel projects" id="projects" data-x="0" data-y="1" data-up="home" data-down="frag" aria-label="Projects">
+  <div class="pgrid prj-grid" id="prjgrid">
+    <button class="pcell prj prj-frag" data-go="frag">
+      <span class="pc-n">01</span>
+      <span class="pc-title">FRAG</span>
+      <span class="pc-sub">Fashion Recommendation RAG Agent</span>
+      <span class="pc-first">Show it a photo, tell it what you need, and get real products from a 260,000-item catalogue that fit.</span>
+    </button>
+    <button class="pcell prj prj-thesis" data-go="thesis">
+      <span class="pc-n">02</span>
+      <span class="pc-title">Causal Discovery</span>
+      <span class="pc-sub">MSc thesis, Queen Mary University of London</span>
+      <span class="pc-first">Finding what causes what in data when some of the causes are hidden.</span>
+    </button>
+  </div>
+  <button class="arrow top" data-go="home"><span class="lbl">Home</span><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</section>
+
+<!-- ============================================================ FRAG (0,2) -->
+<section class="panel card frag" id="frag" data-x="0" data-y="2" data-right="frag-details" data-down="thesis" data-up="projects" aria-label="FRAG project">
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="card-text">
     <h2 class="display">FRAG</h2>
@@ -177,13 +196,13 @@
     <p class="blurb">Show it a photo, tell it what you need, and get real products from a 260,000-item catalogue that fit. It plans, searches, critiques its own picks, then explains them.</p>
     <a class="pill" href="https://d3in8j66ilpss8.cloudfront.net/" target="_blank" rel="noopener">Try the live demo ↗</a>
   </div>
-  <button class="arrow top" data-go="home"><span class="lbl">Home</span><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  <button class="arrow top" data-go="projects"><span class="lbl">All projects</span><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
   <button class="arrow right" data-go="frag-details"><span class="lbl">Details</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   <button class="arrow down" data-go="thesis"><span class="lbl">More Projects</span><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 </section>
 
-<!-- ============================================================ FRAG DETAILS (1,1) -->
-<section class="panel pdetail frag-d" id="frag-details" data-x="1" data-y="1" data-left="frag" aria-label="FRAG details">
+<!-- ============================================================ FRAG DETAILS (1,2) -->
+<section class="panel pdetail frag-d" id="frag-details" data-x="1" data-y="2" data-left="frag" aria-label="FRAG details">
   <button class="arrow left" data-go="frag"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Back</span></button>
   <div class="p-scroll">
 
@@ -371,21 +390,21 @@
   </div>
 </section>
 
-<!-- ============================================================ THESIS (0,2) -->
-<section class="panel card thesis" id="thesis" data-x="0" data-y="2" data-right="thesis-details" data-up="frag" aria-label="Thesis project">
+<!-- ============================================================ THESIS (0,3) -->
+<section class="panel card thesis" id="thesis" data-x="0" data-y="3" data-right="thesis-details" data-up="frag" aria-label="Thesis project">
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="card-text">
     <h2 class="display">Causal Discovery</h2>
     <p class="subtitle">Queen Mary University of London, Master's Thesis</p>
     <p class="blurb">How do you find what causes what in data when some of the causes are hidden? A new way to search for causal graphs, scored and compared against published methods.</p>
   </div>
+  <a class="pill all" data-go="projects" href="#projects">All projects</a>
   <button class="arrow top" data-go="frag"><span class="lbl">FRAG</span><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
   <button class="arrow right" data-go="thesis-details"><span class="lbl">Details</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <button class="arrow up" data-go="home"><span class="lbl">Back to Top</span><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 </section>
 
-<!-- ============================================================ THESIS DETAILS (1,2) -->
-<section class="panel pdetail thesis-d" id="thesis-details" data-x="1" data-y="2" data-left="thesis" aria-label="Thesis details">
+<!-- ============================================================ THESIS DETAILS (1,3) -->
+<section class="panel pdetail thesis-d" id="thesis-details" data-x="1" data-y="3" data-left="thesis" aria-label="Thesis details">
   <button class="arrow left" data-go="thesis"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Back</span></button>
   <div class="p-scroll">
 

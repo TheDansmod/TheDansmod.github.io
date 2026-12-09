@@ -127,3 +127,20 @@
   .home-text{top:4rem}
   .pcard .pc-n,.pcell .pc-n{left:auto;right:1rem}
 }
+
+/* ---------- projects overview (0,1): same grid as the poems, project colours ---------- */
+.projects{background:#0b0b0d;--arrow-bg:#f1e6cf;--arrow-fg:#111}
+.prj{--ink:#f4ead7;--tfont:var(--display);--bfont:var(--sans);color:var(--ink);justify-content:flex-end}
+.prj .pc-title{text-transform:uppercase;font-size:clamp(3rem,7vw,7rem);line-height:.9}
+.prj .pc-sub{font-size:clamp(1.1rem,1.8vw,1.6rem)}
+.prj .pc-first{font-style:normal;font-weight:300;font-size:clamp(.95rem,1.2vw,1.1rem);opacity:.8;max-width:30rem}
+.prj-frag{--accent:#f0c987;background:radial-gradient(60% 70% at 90% 100%,rgba(217,160,91,.55),transparent 70%),linear-gradient(155deg,#0c2423 0%,#14403b 55%,#2a5d4f 100%)}
+.prj-thesis{--accent:#f4c79b;background:radial-gradient(60% 70% at 90% 100%,rgba(224,138,69,.5),transparent 70%),linear-gradient(170deg,#0e1430 0%,#2b2250 60%,#5a3a5a 120%)}
+.card.frag{--bg:#0c2423;--accent:#f0c987}
+.card.thesis{--bg:#1a1233;--accent:#f4dcc0}
+.card .pill.all{margin:0}
+@media (max-width:860px){
+  .pgrid.prj-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(42vh,auto)}
+  .prj .pc-title{font-size:clamp(2.6rem,14vw,4.5rem)}
+}
+.prj .pc-n{position:static;margin-bottom:.4rem}

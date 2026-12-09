@@ -1,6 +1,7 @@
 (() => {
   const track = document.getElementById("track");
   buildPoems();
+  { const g = document.getElementById("prjgrid"); if (g) sizeGrid(g, g.children.length); }
   const panels = [...document.querySelectorAll(".panel")];
   const byId = Object.fromEntries(panels.map((p) => [p.id, p]));
   let current = null;
@@ -62,76 +63,147 @@
   });
 
   // ---------------------------------------------------------------- site map
-  // Every page as a fixed-size live thumbnail, placed at its spot in the net.
-  // The map scrolls both ways (and drags with the mouse); zoom changes thumbnail size.
+  // The site is a net: every page is one face, edge to edge with its grid neighbours.
+  // On opening, the net is built as a tree of hinged faces rooted at the current page
+  // (breadth-first over grid neighbours, so it works for any shape), folded up into a
+  // box, and then unfolded flat face by face. Faces are fixed-size live thumbnails.
   const mapEl = document.getElementById("map");
   const mapScroll = mapEl.querySelector(".map-scroll");
   const mapCanvas = mapEl.querySelector(".map-canvas");
   const zoomOut = document.getElementById("map-zoom-out"), zoomIn = document.getElementById("map-zoom-in"), zoomReset = document.getElementById("map-zoom-reset");
-  const GAP = 18, PAD = 56, LABEL = 30, ZMIN = 110, ZMAX = 960;
+  const PAD = 72, ZMIN = 110, ZMAX = 960;
+  const STEP = 140, DUR = 650; // ms between fold generations, and per fold
   const baseTw = () => (innerWidth < 700 ? 150 : 280);
-  let tw = 0, builtFor = "", dragged = false;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const FOLD = { r: "rotateY(-90deg)", l: "rotateY(90deg)", d: "rotateX(90deg)", u: "rotateX(-90deg)" };
+  let tw = 0, builtFor = "", dragged = false, faces = {}, rootId = null, depthOf = {}, unfoldTimer = 0;
   const isMapOpen = () => mapEl.classList.contains("open");
 
   function buildMap() {
     const vw = innerWidth, vh = innerHeight;
     builtFor = vw + "x" + vh;
     mapCanvas.innerHTML = "";
+    faces = {};
     mapCanvas.style.setProperty("--vw", vw + "px");
     mapCanvas.style.setProperty("--vh", vh + "px");
     panels.forEach((p) => {
-      const cell = document.createElement("button");
-      cell.className = "mcell";
-      cell.dataset.go = p.id;
-      cell.style.setProperty("--col", +p.dataset.x - minX);
-      cell.style.setProperty("--row", +p.dataset.y);
+      const face = document.createElement("div");
+      face.className = "mface";
+      const btn = document.createElement("button");
+      btn.className = "mthumb";
+      btn.dataset.go = p.id;
       const label = p.dataset.label || p.getAttribute("aria-label");
-      cell.setAttribute("aria-label", "Go to " + label);
+      btn.setAttribute("aria-label", "Go to " + label);
       const c = p.cloneNode(true);
       c.removeAttribute("id"); c.removeAttribute("inert"); c.removeAttribute("aria-hidden");
       c.style.cssText = "left:0;top:0;width:100%;height:100%";
       c.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
       c.querySelectorAll("[data-go]").forEach((n) => n.removeAttribute("data-go"));
       c.querySelectorAll("video").forEach((n) => { n.removeAttribute("autoplay"); n.preload = "none"; });
-      const thumb = document.createElement("span"); thumb.className = "mthumb";
       const scale = document.createElement("span"); scale.className = "mclone"; scale.inert = true;
-      scale.appendChild(c); thumb.appendChild(scale);
+      scale.appendChild(c);
       const cap = document.createElement("span"); cap.className = "mlabel"; cap.textContent = label;
-      cell.append(thumb, cap);
-      mapCanvas.appendChild(cell);
+      btn.append(scale, cap);
+      const back = document.createElement("span"); back.className = "mback"; // the blank reverse of the card
+      face.append(back, btn);
+      faces[p.id] = { face, btn, x: +p.dataset.x, y: +p.dataset.y };
     });
+  }
+
+  // Re-root the hinge tree at `id`: each face is nested in the neighbour it was reached from.
+  function layoutNet(id) {
+    rootId = id;
+    depthOf = { [id]: 0 };
+    const at = {};
+    Object.entries(faces).forEach(([k, f]) => { at[f.x + "," + f.y] = k; });
+    const root = faces[id];
+    root.face.className = "mface root";
+    root.face.dataset.hinge = "";
+    root.face.style.setProperty("--col", root.x - minX);
+    root.face.style.setProperty("--row", root.y);
+    mapCanvas.appendChild(root.face);
+    const queue = [id];
+    while (queue.length) {
+      const pid = queue.shift(), pf = faces[pid];
+      for (const [dx, dy, h] of [[1, 0, "r"], [-1, 0, "l"], [0, 1, "d"], [0, -1, "u"]]) {
+        const cid = at[pf.x + dx + "," + (pf.y + dy)];
+        if (!cid || cid in depthOf) continue;
+        depthOf[cid] = depthOf[pid] + 1;
+        const cf = faces[cid];
+        cf.face.className = "mface";
+        cf.face.dataset.hinge = h;
+        cf.face.style.setProperty("--dx", dx);
+        cf.face.style.setProperty("--dy", dy);
+        pf.face.appendChild(cf.face);
+        queue.push(cid);
+      }
+    }
+    Object.values(faces).forEach((f) => f.btn.classList.toggle("here", f.btn.dataset.go === current));
+  }
+
+  function setPerspectiveOrigin() {
+    const f = faces[rootId];
+    if (!f) return;
+    const th = (tw * innerHeight) / innerWidth;
+    mapCanvas.style.perspectiveOrigin = `${PAD + (f.x - minX + 0.5) * tw}px ${PAD + (f.y + 0.5) * th}px`;
   }
 
   function setZoom(next, ax = mapScroll.clientWidth / 2, ay = mapScroll.clientHeight / 2) {
     next = Math.max(ZMIN, Math.min(ZMAX, Math.round(next)));
-    const vw = innerWidth, vh = innerHeight, th = (next * vh) / vw;
-    const W = cols * (next + GAP) - GAP + 2 * PAD, H = rows * (th + LABEL + GAP) - GAP + 2 * PAD;
+    const th = (next * innerHeight) / innerWidth;
+    const W = cols * next + 2 * PAD, H = rows * th + 2 * PAD;
     const fx = tw ? (mapScroll.scrollLeft + ax) / mapCanvas.offsetWidth : 0;
     const fy = tw ? (mapScroll.scrollTop + ay) / mapCanvas.offsetHeight : 0;
-    Object.entries({ "--tw": next + "px", "--th": th + "px", "--s": next / vw, "--gap": GAP + "px", "--pad": PAD + "px", "--lab": LABEL + "px" })
+    Object.entries({ "--tw": next + "px", "--th": th + "px", "--s": next / innerWidth, "--pad": PAD + "px" })
       .forEach(([k, v]) => mapCanvas.style.setProperty(k, v));
     mapCanvas.style.width = W + "px";
     mapCanvas.style.height = H + "px";
     if (tw) { mapScroll.scrollLeft = fx * W - ax; mapScroll.scrollTop = fy * H - ay; }
     tw = next;
+    setPerspectiveOrigin();
     zoomReset.textContent = Math.round((tw / baseTw()) * 100) + "%";
     zoomOut.disabled = tw <= ZMIN; zoomIn.disabled = tw >= ZMAX;
   }
 
+  // Fold every hinge to 90° (the net closes up around the current page), then let each
+  // generation of faces open in turn while the whole box tilts back down flat.
+  function unfold() {
+    clearTimeout(unfoldTimer);
+    const all = Object.entries(faces);
+    if (reduceMotion.matches) { all.forEach(([, f]) => { f.face.style.transition = ""; f.face.style.transform = ""; }); return; }
+    const maxDepth = Math.max(...Object.values(depthOf));
+    mapCanvas.classList.add("folding");
+    all.forEach(([id, f]) => {
+      f.face.style.transition = "none";
+      f.face.style.transform = id === rootId ? "rotateX(38deg) rotateZ(-14deg) scale(.82)" : FOLD[f.face.dataset.hinge];
+    });
+    void mapCanvas.offsetWidth;
+    requestAnimationFrame(() => {
+      all.forEach(([id, f]) => {
+        const d = depthOf[id];
+        f.face.style.transition = id === rootId
+          ? `transform ${DUR + maxDepth * STEP}ms cubic-bezier(.45,0,.2,1)`
+          : `transform ${DUR}ms cubic-bezier(.55,0,.25,1) ${(d - 1) * STEP}ms`;
+        f.face.style.transform = "";
+      });
+      unfoldTimer = setTimeout(() => mapCanvas.classList.remove("folding"), DUR + maxDepth * STEP + 50);
+    });
+  }
+
   function openMap() {
     if (builtFor !== innerWidth + "x" + innerHeight) { buildMap(); tw = 0; }
-    if (!tw) setZoom(baseTw());
+    layoutNet(current);
+    if (!tw) setZoom(baseTw()); else setPerspectiveOrigin();
     mapEl.hidden = false;
     document.getElementById("world").inert = true;
-    mapCanvas.querySelectorAll(".mcell").forEach((c) => c.classList.toggle("here", c.dataset.go === current));
-    const here = mapCanvas.querySelector(".mcell.here");
+    const here = faces[current];
+    const th = (tw * innerHeight) / innerWidth;
+    mapScroll.scrollLeft = PAD + (here.x - minX + 0.5) * tw - mapScroll.clientWidth / 2;
+    mapScroll.scrollTop = PAD + (here.y + 0.5) * th - mapScroll.clientHeight / 2;
+    unfold();
     requestAnimationFrame(() => {
       mapEl.classList.add("open");
-      if (here) {
-        mapScroll.scrollLeft = here.offsetLeft + here.offsetWidth / 2 - mapScroll.clientWidth / 2;
-        mapScroll.scrollTop = here.offsetTop + here.offsetHeight / 2 - mapScroll.clientHeight / 2;
-        here.focus({ preventScroll: true });
-      }
+      here.btn.focus({ preventScroll: true });
     });
   }
 
@@ -200,7 +272,9 @@
   }, { passive: false });
   mapScroll.addEventListener("touchend", (e) => { if (e.touches.length < 2) pinch = null; });
 
-  window.addEventListener("resize", () => { if (isMapOpen() && builtFor !== innerWidth + "x" + innerHeight) { buildMap(); tw = 0; setZoom(baseTw()); } });
+  window.addEventListener("resize", () => {
+    if (isMapOpen() && builtFor !== innerWidth + "x" + innerHeight) { buildMap(); tw = 0; layoutNet(current); setZoom(baseTw()); }
+  });
 
   // Page entry: honour a #hash so links to a section work.
   show(location.hash.slice(1) || "home", { push: false, instant: true });
@@ -218,15 +292,20 @@
   }
 
   // Poems: a grid of cards at the poems panel, then one page per poem unfolding leftwards.
+  // Overview grids: 3 cards -> 1x3, 4 -> 2x2, 5 or 6 -> 2x3, and so on.
+  function sizeGrid(grid, n) {
+    const r = Math.max(1, Math.floor(Math.sqrt(n)));
+    grid.style.setProperty("--cols", Math.ceil(n / r));
+    grid.style.setProperty("--rows", r);
+  }
+
   function buildPoems() {
     const list = window.POEMS || [];
     const grid = document.getElementById("pgrid");
     const home = document.getElementById("poems");
     if (!grid || !list.length) return;
     const n = list.length;
-    const r = Math.max(1, Math.floor(Math.sqrt(n)));
-    grid.style.setProperty("--cols", Math.ceil(n / r));
-    grid.style.setProperty("--rows", r);
+    sizeGrid(grid, n);
     const total = String(n).padStart(2, "0");
     const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const arrowL = '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
